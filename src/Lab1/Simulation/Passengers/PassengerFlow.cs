@@ -10,6 +10,7 @@ public class PassengerFlow
 
     public int PassengerDelta => (int)PassengerIn - (int)PassengerOut;
 
+    // TODO: replace uint with int (Don't 23)
     public uint PassengerIn { get; }
 
     public uint PassengerOut { get; }

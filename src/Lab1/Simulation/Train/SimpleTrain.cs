@@ -22,7 +22,7 @@ public class SimpleTrain : ITrain
 
     public RideResult Ride(PhysicalValues.Length length, PhysicalValues.Force force, PhysicalValues.Time accuracy)
     {
-        if (Math.Abs(force.Newtons) > MaxForce.Newtons)
+        if (force.Abs() > MaxForce)
         {
             return new RideResult.Failure(new ForceLimitExceeded(MaxForce, force));
         }

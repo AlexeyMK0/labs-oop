@@ -13,4 +13,16 @@ public struct Force
     }
 
     public double Newtons { get; }
+
+    public Force Abs() => FromNewtons(Math.Abs(Newtons));
+
+    public static bool operator <(Force f1, Force f2)
+    {
+        return f1.Newtons < f2.Newtons;
+    }
+
+    public static bool operator >(Force f1, Force f2)
+    {
+        return f1.Newtons > f2.Newtons;
+    }
 }
