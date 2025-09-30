@@ -60,9 +60,7 @@ public class SimpleTrain : ITrain
 
     private void RecalculateSpeed(PhysicalValues.Time timePeriod)
     {
-        // TODO: change on Speed.Create
-        Speed = PhysicalValues.Speed.FromMetresPerSecond(
-            Speed.MetresPerSecond + (timePeriod.Seconds * Acceleration.MetresPerSquareSecond));
+        Speed += PhysicalValues.Speed.Create(timePeriod, Acceleration);
     }
 
     private PhysicalValues.Length CalculateCoveredDistance(PhysicalValues.Time timePeriod)

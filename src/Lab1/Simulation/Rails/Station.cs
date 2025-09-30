@@ -68,7 +68,7 @@ public class Station : IRail
 
     private bool ValidateTrainEnterSpeed(ITrain train)
     {
-        return train.Speed.MetresPerSecond <= MaxSpeed.MetresPerSecond;
+        return train.Speed <= MaxSpeed;
     }
 
     private TrainProcessingResult.Success ProcessTrainStop(ITrain train, PhysicalValues.Time accuracy)

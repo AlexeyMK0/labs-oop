@@ -59,6 +59,6 @@ public class Route
 
     private bool ValidateTrainFinish(ITrain train)
     {
-        return train.Speed.MetresPerSecond <= MaxFinishSpeed.MetresPerSecond;
+        return train.Speed <= MaxFinishSpeed;
     }
 }
