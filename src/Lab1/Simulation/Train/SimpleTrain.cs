@@ -32,7 +32,7 @@ public class SimpleTrain : ITrain
         var distanceFromBegin = PhysicalValues.Length.FromMetres(0);
 
         // TODO: argumetns validation
-        while (distanceFromBegin.Metres < length.Metres)
+        while (distanceFromBegin < length)
         {
             RecalculateSpeed(accuracy);
             PhysicalValues.Length coveredDistance = CalculateCoveredDistance(accuracy);
@@ -42,7 +42,7 @@ public class SimpleTrain : ITrain
             }
 
             time += accuracy;
-            distanceFromBegin = PhysicalValues.Length.FromMetres(distanceFromBegin.Metres + coveredDistance.Metres);
+            distanceFromBegin += coveredDistance;
         }
 
         return new RideResult.Success(time);

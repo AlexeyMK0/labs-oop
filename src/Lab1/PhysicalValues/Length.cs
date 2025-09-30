@@ -13,4 +13,19 @@ public struct Length
     }
 
     public double Metres { get; }
+
+    public static Length operator +(Length l1, Length l2)
+    {
+        return FromMetres(l1.Metres + l2.Metres);
+    }
+
+    public static bool operator <(Length l1, Length l2)
+    {
+        return l1.Metres < l2.Metres;
+    }
+
+    public static bool operator >(Length l1, Length l2)
+    {
+        return l1.Metres > l2.Metres;
+    }
 }

@@ -75,7 +75,7 @@ public class PassengerTrain : ITrain, IPassengerCarrier
         var distanceFromBegin = PhysicalValues.Length.FromMetres(0);
 
         // TODO: argumetns validation
-        while (distanceFromBegin.Metres < length.Metres)
+        while (distanceFromBegin < length)
         {
             RecalculateSpeed(accuracy);
             PhysicalValues.Length coveredDistance = CalculateCoveredDistance(accuracy);
@@ -85,9 +85,7 @@ public class PassengerTrain : ITrain, IPassengerCarrier
             }
 
             time += accuracy;
-
-            // TODO: add operator + for Length
-            distanceFromBegin = PhysicalValues.Length.FromMetres(distanceFromBegin.Metres + coveredDistance.Metres);
+            distanceFromBegin += coveredDistance;
         }
 
         return new RideResult.Success(time);
