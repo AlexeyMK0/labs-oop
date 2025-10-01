@@ -5,21 +5,26 @@ namespace Itmo.ObjectOrientedProgramming.Lab1.Simulation.Train;
 
 public class PassengerTrain : ITrain, IPassengerCarrier
 {
-    public PassengerTrain(PhysicalValues.Force maxForce, PhysicalValues.Mass emptyTrainMass, uint maxPassengerNumber)
+    public PassengerTrain(PhysicalValues.Force maxForce, PhysicalValues.Mass emptyTrainMass, int maxPassengerNumber)
         : this(maxForce, emptyTrainMass, maxPassengerNumber, PhysicalValues.Mass.FromKilograms(80))
     { }
 
-    public PassengerTrain(PhysicalValues.Force maxForce, PhysicalValues.Mass unloadedTrainMass, uint maxPassengerNumber, PhysicalValues.Mass passengerAverageMass)
+    public PassengerTrain(PhysicalValues.Force maxForce, PhysicalValues.Mass unloadedTrainMass, int maxPassengerNumber, PhysicalValues.Mass passengerAverageMass)
     {
+        if (maxPassengerNumber < 0)
+        {
+            throw new ArgumentException("maxPassengerNumber must be non-negative");
+        }
+
         UnloadedTrainMass = unloadedTrainMass;
         MaxForce = maxForce;
         MaxPassengerNumber = maxPassengerNumber;
         PassengerWeight = passengerAverageMass;
     }
 
-    public uint PassengerNumber { get; private set; }
+    public int PassengerNumber { get; private set; }
 
-    public uint MaxPassengerNumber { get; }
+    public int MaxPassengerNumber { get; }
 
     public PhysicalValues.Mass PassengerWeight { get; }
 

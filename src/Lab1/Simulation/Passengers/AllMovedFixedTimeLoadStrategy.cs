@@ -25,9 +25,9 @@ public class AllMovedFixedTimeLoadStrategy : IPassengerLoadStrategy
 
     private PassengerFlow CalculateDeltaFlow(IPassengerCarrier passengerCarrier, PassengerFlow passengerFlow)
     {
-        uint passengerOut = Math.Min(passengerFlow.PassengerOut, passengerCarrier.PassengerNumber);
-        uint passengersAfterOut = passengerCarrier.PassengerNumber - passengerOut;
-        uint passengerIn = Math.Min(passengerFlow.PassengerIn, passengerCarrier.MaxPassengerNumber - passengersAfterOut);
+        int passengerOut = Math.Min(passengerFlow.PassengerOut, passengerCarrier.PassengerNumber);
+        int passengersAfterOut = passengerCarrier.PassengerNumber - passengerOut;
+        int passengerIn = Math.Min(passengerFlow.PassengerIn, passengerCarrier.MaxPassengerNumber - passengersAfterOut);
         return new PassengerFlow(passengerIn, passengerOut);
     }
 }

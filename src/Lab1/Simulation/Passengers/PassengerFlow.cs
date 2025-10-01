@@ -2,16 +2,25 @@ namespace Itmo.ObjectOrientedProgramming.Lab1.Simulation.Passengers;
 
 public class PassengerFlow
 {
-    public PassengerFlow(uint passengerIn, uint passengerOut)
+    public PassengerFlow(int passengerIn, int passengerOut)
     {
+        if (passengerIn < 0)
+        {
+            throw new ArgumentException("Passenger In must be non-negative");
+        }
+
+        if (passengerOut < 0)
+        {
+            throw new ArgumentException("Passenger Out must be non-negative");
+        }
+
         PassengerIn = passengerIn;
         PassengerOut = passengerOut;
     }
 
-    public int PassengerDelta => (int)PassengerIn - (int)PassengerOut;
+    public int PassengerDelta => PassengerIn - PassengerOut;
 
-    // TODO: replace uint with int (Don't 23)
-    public uint PassengerIn { get; }
+    public int PassengerIn { get; }
 
-    public uint PassengerOut { get; }
+    public int PassengerOut { get; }
 }

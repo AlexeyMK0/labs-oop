@@ -2,9 +2,9 @@ namespace Itmo.ObjectOrientedProgramming.Lab1.Simulation.Passengers;
 
 public interface IPassengerCarrier
 {
-    uint PassengerNumber { get; }
+    int PassengerNumber { get; }
 
-    uint MaxPassengerNumber { get; }
+    int MaxPassengerNumber { get; }
 
     bool CanTakePassengers(PassengerFlow passengerFlow);
 
