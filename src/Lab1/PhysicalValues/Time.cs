@@ -1,7 +1,9 @@
 namespace Itmo.ObjectOrientedProgramming.Lab1.PhysicalValues;
 
-public struct Time
+public readonly struct Time
 {
+    public static Time Zero { get; } = FromSeconds(0);
+
     private Time(double inSeconds)
     {
         Seconds = inSeconds;
@@ -19,7 +21,7 @@ public struct Time
         return FromSeconds(t1.Seconds + t2.Seconds);
     }
 
-    public override string ToString()
+    public override readonly string ToString()
     {
         return Seconds + "s";
     }

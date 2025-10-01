@@ -13,9 +13,9 @@ public class SimpleRail : IRail
 
     public TrainProcessingResult ProcessTrain(ITrain train, PhysicalValues.Time accuracy)
     {
-        var tm = PhysicalValues.Time.FromSeconds(0);
+        var tm = PhysicalValues.Time.Zero;
 
-        RideResult rideResult = train.Ride(Length, PhysicalValues.Force.FromNewtons(0), accuracy);
+        RideResult rideResult = train.Ride(Length, PhysicalValues.Force.Zero, accuracy);
         if (rideResult is RideResult.Success successResult)
         {
             tm = successResult.Time;

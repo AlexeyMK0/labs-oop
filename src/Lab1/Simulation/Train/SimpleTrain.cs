@@ -8,8 +8,8 @@ public class SimpleTrain : ITrain
     {
         MaxForce = maxForce;
         Mass = mass;
-        Speed = PhysicalValues.Speed.FromMetresPerSecond(0);
-        Acceleration = PhysicalValues.Acceleration.FromMetresPerSquareSecond(0);
+        Speed = PhysicalValues.Speed.Zero;
+        Acceleration = PhysicalValues.Acceleration.Zero;
     }
 
     public PhysicalValues.Force MaxForce { get; }
@@ -28,8 +28,8 @@ public class SimpleTrain : ITrain
         }
 
         RecalculateAcceleration(force);
-        var time = PhysicalValues.Time.FromSeconds(0);
-        var distanceFromBegin = PhysicalValues.Length.FromMetres(0);
+        var time = PhysicalValues.Time.Zero;
+        var distanceFromBegin = PhysicalValues.Length.Zero;
 
         // TODO: argumetns validation
         while (distanceFromBegin < length)
@@ -50,12 +50,12 @@ public class SimpleTrain : ITrain
 
     private bool IsStopped(PhysicalValues.Length coveredDistance)
     {
-        return coveredDistance.Metres <= 0;
+        return coveredDistance <= PhysicalValues.Length.Zero;
     }
 
     private void RecalculateAcceleration(PhysicalValues.Force force)
     {
-        Acceleration = PhysicalCalculation.GetAcceleration(force, Mass);
+        Acceleration = PhysicalValues.Acceleration.Create(force, Mass);
     }
 
     private void RecalculateSpeed(PhysicalValues.Time timePeriod)
@@ -65,8 +65,6 @@ public class SimpleTrain : ITrain
 
     private PhysicalValues.Length CalculateCoveredDistance(PhysicalValues.Time timePeriod)
     {
-        // TODO: change on Length.Create
-        return PhysicalValues.Length.FromMetres(
-            timePeriod.Seconds * Speed.MetresPerSecond);
+        return PhysicalValues.Length.Create(timePeriod, Speed);
     }
 }

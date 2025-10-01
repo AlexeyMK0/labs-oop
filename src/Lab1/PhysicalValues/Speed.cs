@@ -1,7 +1,9 @@
 namespace Itmo.ObjectOrientedProgramming.Lab1.PhysicalValues;
 
-public struct Speed
+public readonly struct Speed
 {
+    public static Speed Zero { get; } = FromMetresPerSecond(0);
+
     private Speed(double inMetresPerSecond)
     {
         MetresPerSecond = inMetresPerSecond;

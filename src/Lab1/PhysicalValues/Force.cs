@@ -1,7 +1,9 @@
 namespace Itmo.ObjectOrientedProgramming.Lab1.PhysicalValues;
 
-public struct Force
+public readonly struct Force
 {
+    public static Force Zero { get; } = FromNewtons(0);
+
     private Force(double inNewtons)
     {
         Newtons = inNewtons;

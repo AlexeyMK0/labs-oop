@@ -35,7 +35,7 @@ public class Route
 
     private SimulationResult BringTrainThoughRails(ITrain train, Time accuracy)
     {
-        var time = Time.FromSeconds(0);
+        var time = Time.Zero;
         int railIndex = 0;
         foreach (IRail rail in _rails)
         {

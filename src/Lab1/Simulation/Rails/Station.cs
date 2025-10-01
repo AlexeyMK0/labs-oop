@@ -28,7 +28,7 @@ public class Station : IRail
             return new TrainProcessingResult.Failure(new StationEnterSpeedExceededError(MaxSpeed, train.Speed));
         }
 
-        var timeSpent = PhysicalValues.Time.FromSeconds(0);
+        var timeSpent = PhysicalValues.Time.Zero;
 
         if (train is IPassengerCarrier passengerCarrier)
         {
@@ -73,6 +73,6 @@ public class Station : IRail
 
     private TrainProcessingResult.Success ProcessTrainStop(ITrain train, PhysicalValues.Time accuracy)
     {
-        return new TrainProcessingResult.Success(PhysicalValues.Time.FromSeconds(0));
+        return new TrainProcessingResult.Success(PhysicalValues.Time.Zero);
     }
 }

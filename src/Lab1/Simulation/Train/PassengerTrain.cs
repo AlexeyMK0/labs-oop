@@ -9,9 +9,9 @@ public class PassengerTrain : ITrain, IPassengerCarrier
         : this(maxForce, emptyTrainMass, maxPassengerNumber, PhysicalValues.Mass.FromKilograms(80))
     { }
 
-    public PassengerTrain(PhysicalValues.Force maxForce, PhysicalValues.Mass emptyTrainMass, uint maxPassengerNumber, PhysicalValues.Mass passengerAverageMass)
+    public PassengerTrain(PhysicalValues.Force maxForce, PhysicalValues.Mass unloadedTrainMass, uint maxPassengerNumber, PhysicalValues.Mass passengerAverageMass)
     {
-        EmptyTrainMass = emptyTrainMass;
+        UnloadedTrainMass = unloadedTrainMass;
         MaxForce = maxForce;
         MaxPassengerNumber = maxPassengerNumber;
         PassengerWeight = passengerAverageMass;
@@ -23,10 +23,10 @@ public class PassengerTrain : ITrain, IPassengerCarrier
 
     public PhysicalValues.Mass PassengerWeight { get; }
 
-    public PhysicalValues.Mass EmptyTrainMass { get; }
+    public PhysicalValues.Mass UnloadedTrainMass { get; }
 
     public PhysicalValues.Mass Mass
-        => PhysicalValues.Mass.FromKilograms(EmptyTrainMass.Kilograms + (PassengerWeight.Kilograms * PassengerNumber));
+        => UnloadedTrainMass + PassengerWeight.WithCoef(PassengerNumber);
 
     public PhysicalValues.Force MaxForce { get; }
 
@@ -71,8 +71,8 @@ public class PassengerTrain : ITrain, IPassengerCarrier
         }
 
         RecalculateAcceleration(force);
-        var time = PhysicalValues.Time.FromSeconds(0);
-        var distanceFromBegin = PhysicalValues.Length.FromMetres(0);
+        var time = PhysicalValues.Time.Zero;
+        var distanceFromBegin = PhysicalValues.Length.Zero;
 
         // TODO: argumetns validation
         while (distanceFromBegin < length)
@@ -93,7 +93,7 @@ public class PassengerTrain : ITrain, IPassengerCarrier
 
     private bool IsStopped(PhysicalValues.Length coveredDistance)
     {
-        return coveredDistance.Metres <= 0;
+        return coveredDistance <= PhysicalValues.Length.Zero;
     }
 
     private void RecalculatePassengers(PassengerFlow passengerFlow)
@@ -114,7 +114,6 @@ public class PassengerTrain : ITrain, IPassengerCarrier
 
     private PhysicalValues.Length CalculateCoveredDistance(PhysicalValues.Time timePeriod)
     {
-        return PhysicalValues.Length.FromMetres(
-            timePeriod.Seconds * Speed.MetresPerSecond);
+        return PhysicalValues.Length.Create(timePeriod, Speed);
     }
 }
