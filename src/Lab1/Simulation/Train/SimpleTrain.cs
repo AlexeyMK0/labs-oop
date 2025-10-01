@@ -28,8 +28,8 @@ public class SimpleTrain : ITrain
         }
 
         RecalculateAcceleration(force);
-        var time = PhysicalValues.Time.Zero;
-        var distanceFromBegin = PhysicalValues.Length.Zero;
+        PhysicalValues.Time time = PhysicalValues.Time.Zero;
+        PhysicalValues.Length distanceFromBegin = PhysicalValues.Length.Zero;
 
         // TODO: argumetns validation
         while (distanceFromBegin < length)

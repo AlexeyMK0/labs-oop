@@ -13,7 +13,7 @@ public class SimpleRail : IRail
 
     public TrainProcessingResult ProcessTrain(ITrain train, PhysicalValues.Time accuracy)
     {
-        var tm = PhysicalValues.Time.Zero;
+        PhysicalValues.Time tm = PhysicalValues.Time.Zero;
 
         RideResult rideResult = train.Ride(Length, PhysicalValues.Force.Zero, accuracy);
         if (rideResult is RideResult.Success successResult)

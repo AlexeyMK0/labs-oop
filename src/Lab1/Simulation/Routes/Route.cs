@@ -7,9 +7,9 @@ namespace Itmo.ObjectOrientedProgramming.Lab1.Simulation.Routes;
 
 public class Route
 {
-    private readonly IEnumerable<IRail> _rails;
+    private readonly IReadOnlyCollection<IRail> _rails;
 
-    public Route(Speed maxFinishSpeed, IEnumerable<IRail> rails)
+    public Route(Speed maxFinishSpeed, IReadOnlyCollection<IRail> rails)
     {
         MaxFinishSpeed = maxFinishSpeed;
         _rails = rails;
@@ -35,7 +35,7 @@ public class Route
 
     private SimulationResult BringTrainThoughRails(ITrain train, Time accuracy)
     {
-        var time = Time.Zero;
+        Time time = Time.Zero;
         int railIndex = 0;
         foreach (IRail rail in _rails)
         {
