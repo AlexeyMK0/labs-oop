@@ -109,7 +109,7 @@ public class PassengerTrain : ITrain, IPassengerCarrier
 
     private void RecalculateAcceleration(PhysicalValues.Force force)
     {
-        Acceleration = PhysicalCalculation.GetAcceleration(force, Mass);
+        Acceleration = PhysicalValues.Acceleration.Create(force, Mass);
     }
 
     private void RecalculateSpeed(PhysicalValues.Time timePeriod)
