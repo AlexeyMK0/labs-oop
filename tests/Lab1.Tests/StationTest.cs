@@ -11,8 +11,9 @@ namespace Itmo.ObjectOrientedProgramming.Lab1.Tests;
 public class StationTest
 {
     [Fact]
-    public static void StationOnlyInTest()
+    public static void Staion_OnlyIn_ReturnsSuccess()
     {
+        // Arrange
         var loadTime = Time.FromSeconds(10);
         IPassengerLoadStrategy passengerLoadStrategy = new AllMovedFixedTimeLoadStrategy(loadTime);
         var railList = new List<IRail>()
@@ -30,8 +31,10 @@ public class StationTest
             Mass.FromKilograms(1),
             100);
 
+        // Act
         SimulationResult result = route.Simulate(passengerTrain, accuracy);
 
+        // Assert
         SimulationResult.Success successResult
             = Assert.IsType<SimulationResult.Success>(result);
         Assert.Equal(successResult.Time, Time.FromSeconds(11) + loadTime);

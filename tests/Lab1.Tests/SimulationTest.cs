@@ -15,8 +15,7 @@ public class SimulationTest
 {
     public static T AssertRouteErrorType<T>(SimulationResult result) where T : IRouteError
     {
-        return Assert.IsType<T>(
-            Assert.IsType<SimulationResult.Failure>(result).Reason);
+        return Assert.IsType<T>(Assert.IsType<SimulationResult.Failure>(result).Reason);
     }
 
     public static T AssertRailErrorType<T>(SimulationResult result) where T : IRailError
@@ -31,8 +30,9 @@ public class SimulationTest
 
     // Scenario 1
     [Fact]
-    public void ForceSimpleSuccessTest()
+    public void RouteSimulate_ForceApplying_ReturnsSuccess()
     {
+        // Arrange
         var railList = new List<IRail>()
         {
             new ForceRail(Length.FromMetres(30), Force.FromNewtons(2)),
@@ -45,8 +45,10 @@ public class SimulationTest
             Force.FromNewtons(100),
             Mass.FromKilograms(1));
 
+        // Act
         SimulationResult result = route.Simulate(toyTrain, accuracy);
 
+        // Assert
         SimulationResult.Success successResult
             = Assert.IsType<SimulationResult.Success>(result);
         Assert.Equal(successResult.Time, Time.FromSeconds(8));
@@ -54,8 +56,9 @@ public class SimulationTest
 
     // Scenario 2
     [Fact]
-    public void MaxFinishSpeedExceededTest()
+    public void RouteSimulate_ForceApplying_ReturnsMaxFinishSpeedExceeded()
     {
+        // Arrange
         var railList = new List<IRail>()
         {
             new ForceRail(Length.FromMetres(30), Force.FromNewtons(2)),
@@ -68,17 +71,18 @@ public class SimulationTest
             Force.FromNewtons(100),
             Mass.FromKilograms(1));
 
+        // Act
         SimulationResult result = route.Simulate(toyTrain, accuracy);
 
-        SimulationResult.Failure failureResult
-            = Assert.IsType<SimulationResult.Failure>(result);
-        AssertRouteErrorType<FinishSpeedExceededError>(failureResult);
+        // Assert
+        AssertRouteErrorType<FinishSpeedExceededError>(result);
     }
 
     // Scenario 3
     [Fact]
-    public void StationSucessTest()
+    public void RouteSimulate_StationTest_ReturnsSuccess()
     {
+        // Arrange
         var railList = new List<IRail>()
         {
             new ForceRail(Length.FromMetres(30), Force.FromNewtons(2)), // increases speed to 10 with accuracy 1
@@ -93,8 +97,10 @@ public class SimulationTest
             Force.FromNewtons(100),
             Mass.FromKilograms(1));
 
+        // Act
         SimulationResult result = route.Simulate(toyTrain, accuracy);
 
+        // Assert
         SimulationResult.Success successResult
             = Assert.IsType<SimulationResult.Success>(result);
         Assert.Equal(successResult.Time, Time.FromSeconds(11));
@@ -102,8 +108,9 @@ public class SimulationTest
 
     // Scenario 4
     [Fact]
-    public void StationSpeedExceedingTest()
+    public void RouteSimulate_StationTest_ReturnsSuccessStationSpeedExceeding()
     {
+        // Arrange
         var railList = new List<IRail>()
         {
             new ForceRail(Length.FromMetres(30), Force.FromNewtons(2)), // increases speed to 10 with accuracy 1
@@ -118,17 +125,18 @@ public class SimulationTest
             Force.FromNewtons(100),
             Mass.FromKilograms(1));
 
+        // Act
         SimulationResult result = route.Simulate(toyTrain, accuracy);
 
+        // Assert
         AssertRailErrorType<StationEnterSpeedExceededError>(result);
-        SimulationResult.Failure failureResult
-            = Assert.IsType<SimulationResult.Failure>(result);
     }
 
     // Scenario 5
     [Fact]
-    public void StationSuccessRouteSpeedExceedingTest()
+    public void RouteSimulate_StationTest_ReturnsRouteSpeedExceeding()
     {
+        // Arrange
         var railList = new List<IRail>()
         {
             new ForceRail(Length.FromMetres(30), Force.FromNewtons(2)), // increases speed to 10 with accuracy 1
@@ -143,16 +151,18 @@ public class SimulationTest
             Force.FromNewtons(100),
             Mass.FromKilograms(1));
 
+        // Act
         SimulationResult result = route.Simulate(toyTrain, accuracy);
 
-        SimulationResult.Failure successResult
-            = Assert.IsType<SimulationResult.Failure>(result);
+        // Assert
+        AssertRouteErrorType<FinishSpeedExceededError>(result);
     }
 
     // Scenario 6
     [Fact]
-    public void AccelerationThenSlowingTest()
+    public void RouteSimulate_AccelerationThenSlowing_ReturnsSuccess()
     {
+        // Arrange
         var railList = new List<IRail>()
         {
             new ForceRail(Length.FromMetres(30), Force.FromNewtons(2)), // increases speed to 10 with accuracy 1
@@ -171,8 +181,10 @@ public class SimulationTest
             Force.FromNewtons(100),
             Mass.FromKilograms(1));
 
+        // Act
         SimulationResult result = route.Simulate(toyTrain, accuracy);
 
+        // Assert
         SimulationResult.Success successResult
             = Assert.IsType<SimulationResult.Success>(result);
         Assert.Equal(Time.FromSeconds(21), successResult.Time);
@@ -180,8 +192,9 @@ public class SimulationTest
 
     // Scenario 7
     [Fact]
-    public void NullSpeedOnSimpleRailTest()
+    public void RouteSimulate_NullSpeedOnSimpleRail_ReturnsFailure()
     {
+        // Arrange
         var railList = new List<IRail>()
         {
             new SimpleRail(Length.FromMetres(30)),
@@ -193,16 +206,18 @@ public class SimulationTest
             Force.FromNewtons(100),
             Mass.FromKilograms(1));
 
+        // Act
         SimulationResult result = route.Simulate(toyTrain, accuracy);
 
-        SimulationResult.Failure failureResult
-            = Assert.IsType<SimulationResult.Failure>(result);
+        // Assert
+        AssertRideErrorType<UnexpectedStopError>(result);
     }
 
     // Scenario 8
     [Fact]
-    public void MinusSpeedTest()
+    public void RouteSimulate_NegativeSpeed_ReturnsFailure()
     {
+        // Arrange
         var railList = new List<IRail>()
         {
             new ForceRail(Length.FromMetres(30), Force.FromNewtons(2)),
@@ -215,8 +230,10 @@ public class SimulationTest
             Force.FromNewtons(100),
             Mass.FromKilograms(1));
 
+        // Act
         SimulationResult result = route.Simulate(toyTrain, accuracy);
 
+        // Assert
         AssertRideErrorType<UnexpectedStopError>(result);
     }
 }
