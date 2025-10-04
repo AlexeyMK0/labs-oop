@@ -5,11 +5,9 @@ namespace Itmo.ObjectOrientedProgramming.Lab1.Simulation.Train;
 
 public class PassengerTrain : ITrain, IPassengerCarrier
 {
-    public PassengerTrain(PhysicalValues.Force maxForce, PhysicalValues.Mass emptyTrainMass, int maxPassengerNumber)
-        : this(maxForce, emptyTrainMass, maxPassengerNumber, PhysicalValues.Mass.FromKilograms(80))
-    { }
+    private static readonly PhysicalValues.Mass _averagePassengerMass = PhysicalValues.Mass.FromKilograms(80);
 
-    public PassengerTrain(PhysicalValues.Force maxForce, PhysicalValues.Mass unloadedTrainMass, int maxPassengerNumber, PhysicalValues.Mass passengerAverageMass)
+    public PassengerTrain(PhysicalValues.Force maxForce, PhysicalValues.Mass unloadedTrainMass, int maxPassengerNumber = 0)
     {
         if (maxPassengerNumber < 0)
         {
@@ -19,7 +17,6 @@ public class PassengerTrain : ITrain, IPassengerCarrier
         UnloadedTrainMass = unloadedTrainMass;
         MaxForce = maxForce;
         MaxPassengerNumber = maxPassengerNumber;
-        PassengerWeight = passengerAverageMass;
     }
 
     public int PassengerNumber { get; private set; }
@@ -31,7 +28,7 @@ public class PassengerTrain : ITrain, IPassengerCarrier
     public PhysicalValues.Mass UnloadedTrainMass { get; }
 
     public PhysicalValues.Mass Mass
-        => UnloadedTrainMass + PassengerWeight.WithCoef(PassengerNumber);
+        => UnloadedTrainMass + _averagePassengerMass.WithCoef(PassengerNumber);
 
     public PhysicalValues.Force MaxForce { get; }
 
@@ -54,7 +51,6 @@ public class PassengerTrain : ITrain, IPassengerCarrier
     {
         if (!CanTakePassengers(passengerFlow))
         {
-            // TODO: proccess error
             return false;
         }
 
@@ -76,10 +72,16 @@ public class PassengerTrain : ITrain, IPassengerCarrier
         }
 
         RecalculateAcceleration(force);
+        RideResult moveResult = Move(length, accuracy);
+
+        return moveResult;
+    }
+
+    private RideResult Move(PhysicalValues.Length length, PhysicalValues.Time accuracy)
+    {
         PhysicalValues.Time time = PhysicalValues.Time.Zero;
         PhysicalValues.Length distanceFromBegin = PhysicalValues.Length.Zero;
 
-        // TODO: argumetns validation
         while (distanceFromBegin < length)
         {
             RecalculateSpeed(accuracy);
