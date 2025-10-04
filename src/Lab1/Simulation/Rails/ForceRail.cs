@@ -1,3 +1,4 @@
+using Itmo.ObjectOrientedProgramming.Lab1.PhysicalValues;
 using Itmo.ObjectOrientedProgramming.Lab1.Simulation.Rails.RailErrors;
 using Itmo.ObjectOrientedProgramming.Lab1.Simulation.Train;
 
@@ -5,21 +6,31 @@ namespace Itmo.ObjectOrientedProgramming.Lab1.Simulation.Rails;
 
 public class ForceRail : IRail
 {
-    public ForceRail(PhysicalValues.Length length, PhysicalValues.Force appliedForce)
+    private readonly Length _length;
+
+    public ForceRail(Length length, Force appliedForce)
     {
-        Length = length;
+        _length = length;
         AppliedForce = appliedForce;
     }
 
-    public PhysicalValues.Length Length { get; }
+    public Force AppliedForce { get; }
 
-    public PhysicalValues.Force AppliedForce { get; }
-
-    public TrainProcessingResult ProcessTrain(ITrain train, PhysicalValues.Time accuracy)
+    public TrainProcessingResult ProcessTrain(ITrain train)
     {
-        RideResult rideResult = train.Ride(Length, AppliedForce, accuracy);
+        if (!train.ApplyForce(AppliedForce))
+        {
+            return new TrainProcessingResult.Failure(new ApplyForceError(AppliedForce));
+        }
+
+        RideResult rideResult = train.Ride(_length);
         if (rideResult is RideResult.Success successResult)
         {
+            if (!train.ApplyForce(-AppliedForce))
+            {
+                return new TrainProcessingResult.Failure(new ApplyForceError(-AppliedForce));
+            }
+
             return new TrainProcessingResult.Success(successResult.Time);
         }
         else if (rideResult is RideResult.Failure failureResult)

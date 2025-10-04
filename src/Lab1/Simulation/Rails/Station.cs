@@ -1,4 +1,4 @@
-using Itmo.ObjectOrientedProgramming.Lab1.Simulation.Passengers;
+using Itmo.ObjectOrientedProgramming.Lab1.PhysicalValues;
 using Itmo.ObjectOrientedProgramming.Lab1.Simulation.Rails.RailErrors;
 using Itmo.ObjectOrientedProgramming.Lab1.Simulation.Train;
 
@@ -6,45 +6,30 @@ namespace Itmo.ObjectOrientedProgramming.Lab1.Simulation.Rails;
 
 public class Station : IRail
 {
-    private readonly IPassengerLoadStrategy _loadStrategy;
+    private readonly Time _loadTime;
 
-    private readonly PassengerFlow _passengerFlow;
-
-    public Station(PhysicalValues.Speed maxSpeed, IPassengerLoadStrategy loadStrategy, PassengerFlow passengerFlow)
+    public Station(Speed maxSpeed, Time loadTime)
     {
         MaxSpeed = maxSpeed;
-        _loadStrategy = loadStrategy;
-        _passengerFlow = passengerFlow;
+        _loadTime = loadTime;
     }
 
-    public PhysicalValues.Length Length { get; }
+    public Length Length { get; }
 
-    public PhysicalValues.Speed MaxSpeed { get; }
+    public Speed MaxSpeed { get; }
 
-    public TrainProcessingResult ProcessTrain(ITrain train, PhysicalValues.Time accuracy)
+    public TrainProcessingResult ProcessTrain(ITrain train)
     {
         if (!ValidateTrainEnterSpeed(train))
         {
             return new TrainProcessingResult.Failure(new StationEnterSpeedExceededError(MaxSpeed, train.Speed));
         }
 
-        PhysicalValues.Time timeSpent = PhysicalValues.Time.Zero;
+        Time timeSpent = Time.Zero;
 
-        if (train is IPassengerCarrier passengerCarrier)
-        {
-            PassengerLoadResult loadResult = LoadPassengers(passengerCarrier);
-            if (loadResult is PassengerLoadResult.Success successLoadResult)
-            {
-                timeSpent += successLoadResult.Time;
-            }
-            else
-            {
-                string message = GetErrorMessageFromPassengerLoadResult(loadResult);
-                return new TrainProcessingResult.Failure(new PassengerLoadError(message));
-            }
-        }
+        timeSpent += _loadTime;
 
-        TrainProcessingResult stopResult = ProcessTrainStop(train, accuracy);
+        TrainProcessingResult stopResult = ProcessTrainStop(train);
         if (stopResult is TrainProcessingResult.Success successResult)
         {
             return new TrainProcessingResult.Success(successResult.Time + timeSpent);
@@ -55,24 +40,13 @@ public class Station : IRail
         }
     }
 
-    private string GetErrorMessageFromPassengerLoadResult(PassengerLoadResult loadResult)
-    {
-        return loadResult is PassengerLoadResult.Failure failureResult ?
-            failureResult.Reason : string.Empty;
-    }
-
-    private PassengerLoadResult LoadPassengers(IPassengerCarrier passengerCarrier)
-    {
-        return _loadStrategy.LoadPassengers(passengerCarrier, _passengerFlow);
-    }
-
     private bool ValidateTrainEnterSpeed(ITrain train)
     {
         return train.Speed <= MaxSpeed;
     }
 
-    private TrainProcessingResult.Success ProcessTrainStop(ITrain train, PhysicalValues.Time accuracy)
+    private TrainProcessingResult.Success ProcessTrainStop(ITrain train)
     {
-        return new TrainProcessingResult.Success(PhysicalValues.Time.Zero);
+        return new TrainProcessingResult.Success(Time.Zero);
     }
 }

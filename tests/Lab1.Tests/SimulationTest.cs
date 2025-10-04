@@ -1,6 +1,5 @@
 using Itmo.ObjectOrientedProgramming.Lab1.PhysicalValues;
 using Itmo.ObjectOrientedProgramming.Lab1.Simulation;
-using Itmo.ObjectOrientedProgramming.Lab1.Simulation.Passengers;
 using Itmo.ObjectOrientedProgramming.Lab1.Simulation.Rails;
 using Itmo.ObjectOrientedProgramming.Lab1.Simulation.Rails.RailErrors;
 using Itmo.ObjectOrientedProgramming.Lab1.Simulation.Routes;
@@ -41,9 +40,10 @@ public class SimulationTest
         var maxFinishSpeed = Speed.FromMetresPerSecond(10); // finish speed will be 10
         var route = new Route(maxFinishSpeed, railList);
         var accuracy = Time.FromSeconds(1);
-        var toyTrain = new PassengerTrain(
+        var toyTrain = new SimpleTrain(
             Force.FromNewtons(100),
-            Mass.FromKilograms(1));
+            Mass.FromKilograms(1),
+            accuracy);
 
         // Act
         SimulationResult result = route.Simulate(toyTrain, accuracy);
@@ -67,9 +67,10 @@ public class SimulationTest
         var maxFinishSpeed = Speed.FromMetresPerSecond(5); // finish speed will be 10
         var route = new Route(maxFinishSpeed, railList);
         var accuracy = Time.FromSeconds(1);
-        var toyTrain = new PassengerTrain(
+        var toyTrain = new SimpleTrain(
             Force.FromNewtons(100),
-            Mass.FromKilograms(1));
+            Mass.FromKilograms(1),
+            accuracy);
 
         // Act
         SimulationResult result = route.Simulate(toyTrain, accuracy);
@@ -87,15 +88,16 @@ public class SimulationTest
         {
             new ForceRail(Length.FromMetres(30), Force.FromNewtons(2)), // increases speed to 10 with accuracy 1
             new SimpleRail(Length.FromMetres(30)),
-            new Station(Speed.FromMetresPerSecond(10), new AllMovedFixedTimeLoadStrategy(Time.FromSeconds(0)), new PassengerFlow(0, 0)),
+            new Station(Speed.FromMetresPerSecond(10), Time.FromSeconds(0)),
             new SimpleRail(Length.FromMetres(30)),
         };
         var maxFinishSpeed = Speed.FromMetresPerSecond(10); // finish speed will be 10
         var route = new Route(maxFinishSpeed, railList);
         var accuracy = Time.FromSeconds(1);
-        var toyTrain = new PassengerTrain(
+        var toyTrain = new SimpleTrain(
             Force.FromNewtons(100),
-            Mass.FromKilograms(1));
+            Mass.FromKilograms(1),
+            accuracy);
 
         // Act
         SimulationResult result = route.Simulate(toyTrain, accuracy);
@@ -115,15 +117,16 @@ public class SimulationTest
         {
             new ForceRail(Length.FromMetres(30), Force.FromNewtons(2)), // increases speed to 10 with accuracy 1
             new SimpleRail(Length.FromMetres(30)),
-            new Station(Speed.FromMetresPerSecond(9.99), new AllMovedFixedTimeLoadStrategy(Time.FromSeconds(0)), new PassengerFlow(0, 0)),
+            new Station(Speed.FromMetresPerSecond(9.99), Time.FromSeconds(0)),
             new SimpleRail(Length.FromMetres(30)),
         };
         var maxFinishSpeed = Speed.FromMetresPerSecond(10000); // finish speed will be 10
         var route = new Route(maxFinishSpeed, railList);
         var accuracy = Time.FromSeconds(1);
-        var toyTrain = new PassengerTrain(
+        var toyTrain = new SimpleTrain(
             Force.FromNewtons(100),
-            Mass.FromKilograms(1));
+            Mass.FromKilograms(1),
+            accuracy);
 
         // Act
         SimulationResult result = route.Simulate(toyTrain, accuracy);
@@ -141,15 +144,16 @@ public class SimulationTest
         {
             new ForceRail(Length.FromMetres(30), Force.FromNewtons(2)), // increases speed to 10 with accuracy 1
             new SimpleRail(Length.FromMetres(30)),
-            new Station(Speed.FromMetresPerSecond(15), new AllMovedFixedTimeLoadStrategy(Time.FromSeconds(0)), new PassengerFlow(0, 0)),
+            new Station(Speed.FromMetresPerSecond(15), Time.FromSeconds(0)),
             new SimpleRail(Length.FromMetres(30)),
         };
         var maxFinishSpeed = Speed.FromMetresPerSecond(9.99); // finish speed will be 10
         var route = new Route(maxFinishSpeed, railList);
         var accuracy = Time.FromSeconds(1);
-        var toyTrain = new PassengerTrain(
+        var toyTrain = new SimpleTrain(
             Force.FromNewtons(100),
-            Mass.FromKilograms(1));
+            Mass.FromKilograms(1),
+            accuracy);
 
         // Act
         SimulationResult result = route.Simulate(toyTrain, accuracy);
@@ -168,7 +172,7 @@ public class SimulationTest
             new ForceRail(Length.FromMetres(30), Force.FromNewtons(2)), // increases speed to 10 with accuracy 1
             new SimpleRail(Length.FromMetres(30)),
             new ForceRail(Length.FromMetres(14), Force.FromNewtons(-2)), // decreases speed from 10 to 6 with accuracy 1
-            new Station(Speed.FromMetresPerSecond(7), new AllMovedFixedTimeLoadStrategy(Time.FromSeconds(0)), new PassengerFlow(0, 0)),
+            new Station(Speed.FromMetresPerSecond(7), Time.FromSeconds(1)),
             new SimpleRail(Length.FromMetres(30)),
             new ForceRail(Length.FromMetres(18), Force.FromNewtons(2)), // decreases speed from 6 to 10 with accuracy 1
             new SimpleRail(Length.FromMetres(30)),
@@ -177,9 +181,10 @@ public class SimulationTest
         var maxFinishSpeed = Speed.FromMetresPerSecond(9); // finish speed will be 9
         var route = new Route(maxFinishSpeed, railList);
         var accuracy = Time.FromSeconds(1);
-        var toyTrain = new PassengerTrain(
+        var toyTrain = new SimpleTrain(
             Force.FromNewtons(100),
-            Mass.FromKilograms(1));
+            Mass.FromKilograms(1),
+            accuracy);
 
         // Act
         SimulationResult result = route.Simulate(toyTrain, accuracy);
@@ -187,7 +192,7 @@ public class SimulationTest
         // Assert
         SimulationResult.Success successResult
             = Assert.IsType<SimulationResult.Success>(result);
-        Assert.Equal(Time.FromSeconds(21), successResult.Time);
+        Assert.Equal(Time.FromSeconds(22), successResult.Time);
     }
 
     // Scenario 7
@@ -202,9 +207,10 @@ public class SimulationTest
         var maxFinishSpeed = Speed.FromMetresPerSecond(9);
         var route = new Route(maxFinishSpeed, railList);
         var accuracy = Time.FromSeconds(1);
-        var toyTrain = new PassengerTrain(
+        var toyTrain = new SimpleTrain(
             Force.FromNewtons(100),
-            Mass.FromKilograms(1));
+            Mass.FromKilograms(1),
+            accuracy);
 
         // Act
         SimulationResult result = route.Simulate(toyTrain, accuracy);
@@ -226,9 +232,10 @@ public class SimulationTest
         var maxFinishSpeed = Speed.FromMetresPerSecond(9);
         var route = new Route(maxFinishSpeed, railList);
         var accuracy = Time.FromSeconds(1);
-        var toyTrain = new PassengerTrain(
+        var toyTrain = new SimpleTrain(
             Force.FromNewtons(100),
-            Mass.FromKilograms(1));
+            Mass.FromKilograms(1),
+            accuracy);
 
         // Act
         SimulationResult result = route.Simulate(toyTrain, accuracy);

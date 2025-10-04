@@ -39,9 +39,8 @@ public class Route
         int railIndex = 0;
         foreach (IRail rail in _rails)
         {
-            // Debug.Printer.PrintLine(time);
             ++railIndex;
-            TrainProcessingResult simulationResult = rail.ProcessTrain(train, accuracy);
+            TrainProcessingResult simulationResult = rail.ProcessTrain(train);
             if (simulationResult is TrainProcessingResult.Success successResult)
             {
                 time += successResult.Time;

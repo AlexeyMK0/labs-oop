@@ -1,21 +1,22 @@
+using Itmo.ObjectOrientedProgramming.Lab1.PhysicalValues;
 using Itmo.ObjectOrientedProgramming.Lab1.Simulation.Train;
 
 namespace Itmo.ObjectOrientedProgramming.Lab1.Simulation.Rails;
 
 public class SimpleRail : IRail
 {
-    public SimpleRail(PhysicalValues.Length length)
+    private readonly Length _length;
+
+    public SimpleRail(Length length)
     {
-        Length = length;
+        _length = length;
     }
 
-    public PhysicalValues.Length Length { get; }
-
-    public TrainProcessingResult ProcessTrain(ITrain train, PhysicalValues.Time accuracy)
+    public TrainProcessingResult ProcessTrain(ITrain train)
     {
-        PhysicalValues.Time tm = PhysicalValues.Time.Zero;
+        Time tm = Time.Zero;
 
-        RideResult rideResult = train.Ride(Length, PhysicalValues.Force.Zero, accuracy);
+        RideResult rideResult = train.Ride(_length);
         if (rideResult is RideResult.Success successResult)
         {
             tm = successResult.Time;

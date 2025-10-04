@@ -1,14 +1,18 @@
+using Itmo.ObjectOrientedProgramming.Lab1.PhysicalValues;
+
 namespace Itmo.ObjectOrientedProgramming.Lab1.Simulation.Train;
 
 public interface ITrain
 {
-    PhysicalValues.Force MaxForce { get; }
+    Force MaxForce { get; }
 
-    PhysicalValues.Mass Mass { get; }
+    Mass Mass { get; }
 
-    PhysicalValues.Speed Speed { get; }
+    Speed Speed { get; }
 
-    PhysicalValues.Acceleration Acceleration { get; }
+    Acceleration Acceleration { get; }
 
-    RideResult Ride(PhysicalValues.Length length, PhysicalValues.Force force, PhysicalValues.Time accuracy);
+    RideResult Ride(Length length);
+
+    bool ApplyForce(Force force);
 }

@@ -4,5 +4,5 @@ namespace Itmo.ObjectOrientedProgramming.Lab1.Simulation.Rails;
 
 public interface IRail
 {
-    TrainProcessingResult ProcessTrain(ITrain train, PhysicalValues.Time accuracy);
+    TrainProcessingResult ProcessTrain(ITrain train);
 }
