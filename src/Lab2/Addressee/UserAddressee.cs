@@ -1,3 +1,4 @@
+using Itmo.ObjectOrientedProgramming.Lab2.MessageModel;
 using Itmo.ObjectOrientedProgramming.Lab2.UserModels;
 
 namespace Itmo.ObjectOrientedProgramming.Lab2.Addressee;

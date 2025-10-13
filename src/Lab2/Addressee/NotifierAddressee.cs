@@ -1,3 +1,4 @@
+using Itmo.ObjectOrientedProgramming.Lab2.MessageModel;
 using Itmo.ObjectOrientedProgramming.Lab2.MessageTesters;
 using Itmo.ObjectOrientedProgramming.Lab2.Notifier;
 
