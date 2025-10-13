@@ -1,0 +1,24 @@
+namespace Itmo.ObjectOrientedProgramming.Lab2.MessageTesters;
+
+public class MessageContainsCertainWordsTester : IMessageTester
+{
+    private readonly IReadOnlyCollection<string> _wordsToFind;
+
+    private readonly StringComparison _comparison;
+
+    public MessageContainsCertainWordsTester(IReadOnlyCollection<string> wordsToFind, StringComparison comparison = StringComparison.CurrentCulture)
+    {
+        _wordsToFind = wordsToFind;
+        _comparison = comparison;
+    }
+
+    public bool Test(Message message)
+    {
+        return TestString(message.Header) || TestString(message.Body);
+    }
+
+    private bool TestString(string str)
+    {
+        return _wordsToFind.Any(w => str.Contains(w, _comparison));
+    }
+}
