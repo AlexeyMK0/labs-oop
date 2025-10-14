@@ -9,7 +9,7 @@ public class FileLogger : ILogger
         _filename = filename;
     }
 
-    public void Write(string data)
+    public void Log(string data)
     {
         using var sw = new StreamWriter(new FileStream(_filename, FileMode.Append, FileAccess.Write));
         sw.Write(sw);

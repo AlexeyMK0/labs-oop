@@ -16,19 +16,18 @@ public class StringifierLoggerMessageFormatter : IMessageFormatter
         _logger = logger;
     }
 
-    // TODO: Add new line to writer
     public void Format(Message message)
     {
-        _logger.Write(_stringifier.Stringify(message));
+        _logger.Log(_stringifier.Stringify(message));
     }
 
     public void FormatHeader(Message message)
     {
-        _logger.Write(_stringifier.StringifyHeader(message));
+        _logger.Log(_stringifier.StringifyHeader(message));
     }
 
     public void FormatBody(Message message)
     {
-        _logger.Write(_stringifier.StringifyBody(message));
+        _logger.Log(_stringifier.StringifyBody(message));
     }
 }
