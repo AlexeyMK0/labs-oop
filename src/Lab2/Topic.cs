@@ -8,7 +8,7 @@ public class Topic
     private readonly List<IAddressee> _addressees;
 
     public string Title { get; }
-    
+
     public Topic(IEnumerable<IAddressee> addressees, string title)
     {
         _addressees = new List<IAddressee>(addressees);

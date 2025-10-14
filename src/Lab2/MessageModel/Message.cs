@@ -6,9 +6,9 @@ public class Message
 
     public string Body { get; }
 
-    public int ImportanceLevel { get; }
+    public ImportanceLevel ImportanceLevel { get; }
 
-    public Message(string header, string body, int importanceLevel)
+    public Message(string header, string body, ImportanceLevel importanceLevel)
     {
         Header = header;
         Body = body;
