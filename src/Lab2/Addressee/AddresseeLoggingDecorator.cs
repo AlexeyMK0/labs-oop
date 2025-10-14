@@ -17,8 +17,7 @@ public class AddresseeLoggingDecorator : IAddressee
 
     public void ReceiveMessage(Message message)
     {
-        // TODO: maybe logger needs LogMessage
-        _logger.Write(message.Header + Environment.NewLine + message.Body);
+        _logger.Log(message.Header + Environment.NewLine + message.Body);
         _addressee.ReceiveMessage(message);
     }
 }

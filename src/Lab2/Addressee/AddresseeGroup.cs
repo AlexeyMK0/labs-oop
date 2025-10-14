@@ -13,7 +13,6 @@ public class AddresseeGroup : IAddressee
 
     public void ReceiveMessage(Message message)
     {
-        // TODO: maybe needs refactoring to oneliner
         foreach (IAddressee addressee in _addressees)
         {
             addressee.ReceiveMessage(message);
