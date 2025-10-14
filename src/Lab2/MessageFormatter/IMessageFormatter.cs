@@ -4,9 +4,9 @@ namespace Itmo.ObjectOrientedProgramming.Lab2.MessageFormatter;
 
 public interface IMessageFormatter
 {
-    string Format(Message message);
+    void Format(Message message);
 
-    string FormatHeader(Message message);
+    void FormatHeader(Message message);
 
-    string FormatBody(Message message);
+    void FormatBody(Message message);
 }
