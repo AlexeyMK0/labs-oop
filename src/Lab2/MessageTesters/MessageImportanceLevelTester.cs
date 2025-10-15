@@ -13,6 +13,6 @@ public class MessageImportanceLevelTester : IMessageTester
 
     public bool Test(Message message)
     {
-        return _minimumLevelRequired < message.ImportanceLevel;
+        return _minimumLevelRequired <= message.ImportanceLevel;
     }
 }

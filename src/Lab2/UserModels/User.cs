@@ -4,7 +4,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab2.UserModels;
 
 public class User
 {
-    private enum MessageStatus
+    public enum MessageStatus
     {
         Unread,
         Read,
@@ -14,7 +14,13 @@ public class User
 
     public void ReceiveMessage(Message message)
     {
-        _messageStatusMap[message] = MessageStatus.Unread;
+        if (FindMessageStatus(message) == null)
+            _messageStatusMap[message] = MessageStatus.Unread;
+    }
+
+    public MessageStatus? FindMessageStatus(Message message)
+    {
+        return _messageStatusMap.TryGetValue(message, out MessageStatus status) ? status : null;
     }
 
     public MessageReadResult MarkMessageAsRead(Message message)
