@@ -1,0 +1,8 @@
+using Itmo.ObjectOrientedProgramming.Lab1.Simulation.Train;
+
+namespace Itmo.ObjectOrientedProgramming.Lab1.Simulation.Rails;
+
+public interface IRail
+{
+    TrainProcessingResult ProcessTrain(ITrain train);
+}
