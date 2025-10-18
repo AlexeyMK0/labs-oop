@@ -2,7 +2,7 @@ using Itmo.ObjectOrientedProgramming.Lab2.MessageModel;
 
 namespace Itmo.ObjectOrientedProgramming.Lab2.MessageTesters;
 
-public interface IMessageTester
+public interface IMessageChecker
 {
-    bool Test(Message message);
+    bool Check(Message message);
 }

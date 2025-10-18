@@ -66,7 +66,7 @@ public class ReferenceTests
         var msg = new Message("header", "body", ImportanceLevel.EverydayMessage);
         IAddressee mockAddressee = Substitute.For<IAddressee>();
         var filterAddressee = new MessageFilterAddresseeProxy(
-            new MessageImportanceLevelTester(ImportanceLevel.Low),
+            new MessageImportanceLevelChecker(ImportanceLevel.Low),
             mockAddressee);
 
         // Act
@@ -104,7 +104,7 @@ public class ReferenceTests
         archiver.Archive(msg);
 
         // Assert
-        mockFormatter.Received(1).Format(msg);
+        mockFormatter.ReceivedWithAnyArgs(1).Format(msg.Header, msg.Body);
     }
 
     [Fact]
@@ -114,10 +114,10 @@ public class ReferenceTests
         var msg = new Message("header", "body", ImportanceLevel.Medium);
         IAddressee mockAddressee = Substitute.For<IAddressee>();
         var filterAddresseeLow = new MessageFilterAddresseeProxy(
-            new MessageImportanceLevelTester(ImportanceLevel.Low),
+            new MessageImportanceLevelChecker(ImportanceLevel.Low),
             mockAddressee);
         var filterAddresseeHigh = new MessageFilterAddresseeProxy(
-            new MessageImportanceLevelTester(ImportanceLevel.High),
+            new MessageImportanceLevelChecker(ImportanceLevel.High),
             mockAddressee);
 
         // Act

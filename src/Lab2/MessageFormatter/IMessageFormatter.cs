@@ -1,12 +1,10 @@
-using Itmo.ObjectOrientedProgramming.Lab2.MessageModel;
-
 namespace Itmo.ObjectOrientedProgramming.Lab2.MessageFormatter;
 
 public interface IMessageFormatter
 {
-    void Format(Message message);
+    void Format(string head, string body);
 
-    void FormatHeader(Message message);
+    void FormatHeader(string message);
 
-    void FormatBody(Message message);
+    void FormatBody(string message);
 }

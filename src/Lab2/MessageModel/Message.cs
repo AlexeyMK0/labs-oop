@@ -19,19 +19,4 @@ public class Message
     {
         return Header + Environment.NewLine + Body;
     }
-
-    // public override bool Equals(object? obj)
-    // {
-    //     if (obj is not Message otherMessage)
-    //     {
-    //         return false;
-    //     }
-    //
-    //     return Header == otherMessage.Header && Body == otherMessage.Body;
-    // }
-    //
-    // public override int GetHashCode()
-    // {
-    //     return Header.GetHashCode(StringComparison.InvariantCulture) ^ Body.GetHashCode(StringComparison.InvariantCulture);
-    // }
 }

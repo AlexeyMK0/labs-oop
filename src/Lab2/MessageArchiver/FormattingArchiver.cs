@@ -14,6 +14,6 @@ public class FormattingArchiver : IMessageArchiver
 
     public void Archive(Message message)
     {
-        _formatter.Format(message);
+        _formatter.Format(message.Header, message.Body);
     }
 }

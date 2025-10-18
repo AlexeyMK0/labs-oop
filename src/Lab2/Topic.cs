@@ -5,11 +5,11 @@ namespace Itmo.ObjectOrientedProgramming.Lab2;
 
 public class Topic
 {
-    private readonly List<IAddressee> _addressees;
+    private readonly IReadOnlyCollection<IAddressee> _addressees;
 
     public string Title { get; }
 
-    public Topic(IEnumerable<IAddressee> addressees, string title)
+    public Topic(IReadOnlyCollection<IAddressee> addressees, string title)
     {
         _addressees = new List<IAddressee>(addressees);
         Title = title;
@@ -23,10 +23,5 @@ public class Topic
         {
             addressee.ReceiveMessage(message);
         }
-    }
-
-    public void AddAddressee(IAddressee addressee)
-    {
-        _addressees.Add(addressee);
     }
 }
