@@ -24,7 +24,7 @@ public class ReferenceTests
         user.ReceiveMessage(msg);
 
         // Assert
-        Assert.Equal(user.FindMessageStatus(msg), User.MessageStatus.Unread);
+        Assert.Equal(user.FindMessageStatus(msg), MessageStatus.Unread);
     }
 
     [Fact]
@@ -40,7 +40,7 @@ public class ReferenceTests
         // Assert
         MessageReadResult readResult = user.MarkMessageAsRead(msg);
         Assert.IsType<MessageReadResult.Success>(readResult);
-        Assert.Equal(user.FindMessageStatus(msg), User.MessageStatus.Read);
+        Assert.Equal(user.FindMessageStatus(msg), MessageStatus.Read);
     }
 
     [Fact]

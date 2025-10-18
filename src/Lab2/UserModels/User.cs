@@ -2,14 +2,8 @@ using Itmo.ObjectOrientedProgramming.Lab2.MessageModel;
 
 namespace Itmo.ObjectOrientedProgramming.Lab2.UserModels;
 
-public class User
+public partial class User
 {
-    public enum MessageStatus
-    {
-        Unread,
-        Read,
-    }
-
     private readonly Dictionary<Message, MessageStatus> _messageStatusMap = new();
 
     public void ReceiveMessage(Message message)
