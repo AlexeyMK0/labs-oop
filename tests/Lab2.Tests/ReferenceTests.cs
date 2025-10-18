@@ -104,7 +104,7 @@ public class ReferenceTests
         archiver.Archive(msg);
 
         // Assert
-        mockFormatter.ReceivedWithAnyArgs(1).Format(msg.Header, msg.Body);
+        mockFormatter.ReceivedWithAnyArgs(1).FormatHeader(msg.Header);
     }
 
     [Fact]

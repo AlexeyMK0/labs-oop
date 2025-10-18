@@ -5,11 +5,11 @@ namespace Itmo.ObjectOrientedProgramming.Lab2.Addressee;
 
 public class MessageFilterAddresseeProxy : IAddressee
 {
-    private readonly IMessageChecker _checker;
+    private readonly MessageImportanceLevelChecker _checker;
 
     private readonly IAddressee _addressee;
 
-    public MessageFilterAddresseeProxy(IMessageChecker checker, IAddressee addressee)
+    public MessageFilterAddresseeProxy(MessageImportanceLevelChecker checker, IAddressee addressee)
     {
         _checker = checker;
         _addressee = addressee;

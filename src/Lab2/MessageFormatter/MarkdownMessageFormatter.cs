@@ -1,12 +1,12 @@
 namespace Itmo.ObjectOrientedProgramming.Lab2.MessageFormatter;
 
-public class MdMessageFormatter : IMessageFormatter
+public class MarkdownMessageFormatter : IMessageFormatter
 {
     private readonly int _headerLevel;
 
     private readonly IMessageFormatter _messageFormatter;
 
-    public MdMessageFormatter(int headerLevel, IMessageFormatter messageFormatter)
+    public MarkdownMessageFormatter(int headerLevel, IMessageFormatter messageFormatter)
     {
         if (headerLevel < 0 || headerLevel > 6)
         {
@@ -15,12 +15,6 @@ public class MdMessageFormatter : IMessageFormatter
 
         _messageFormatter = messageFormatter;
         _headerLevel = headerLevel;
-    }
-
-    public void Format(string head, string body)
-    {
-        FormatHeader(head);
-        FormatBody(body);
     }
 
     public void FormatHeader(string message)
