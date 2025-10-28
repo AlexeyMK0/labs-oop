@@ -19,7 +19,7 @@ public class ViciousWarriorBuilder : ICreatureBuilder
         _attack = attack;
         return this;
     }
-    
+
     public ICreature Build()
     {
         return new DoubleAttackEveryDamageReceiveDecorator(new SimpleCreature(_health, _attack));
