@@ -1,6 +1,6 @@
 namespace Itmo.ObjectOrientedProgramming.Lab3;
 
-public struct Attack
+public readonly struct Attack
 {
     public int Value { get; }
 
@@ -18,4 +18,15 @@ public struct Attack
     {
         return new Attack(Value - other.Value);
     }
+
+    public Attack Mult(int koef)
+    {
+        return new Attack(Value * koef);
+    }
+
+    public static bool operator <(Attack left, Attack right)
+        => left.Value < right.Value;
+
+    public static bool operator >(Attack left, Attack right)
+        => left.Value > right.Value;
 }
