@@ -10,9 +10,9 @@ public interface ICreature
 
     void AttackOther(ICreature other);
 
-    void IncreaseAttack(Attack attack);
+    void SetAttack(Attack attack);
 
-    void DecreaseAttack(Attack attack);
+    void SetHp(Health health);
 
     void ReceiveAttack(Attack attack);
 }

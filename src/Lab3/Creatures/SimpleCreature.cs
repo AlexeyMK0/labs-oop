@@ -27,13 +27,13 @@ public sealed class SimpleCreature : ICreature
         Health = Health.ReceiveAttack(attack);
     }
 
-    public void IncreaseAttack(Attack attack)
+    public void SetAttack(Attack attack)
     {
-        Attack = Attack.Add(attack);
+        Attack = attack;
     }
 
-    public void DecreaseAttack(Attack attack)
+    public void SetHp(Health health)
     {
-        Attack = Attack.Sub(attack);
+        Health = health;
     }
 }

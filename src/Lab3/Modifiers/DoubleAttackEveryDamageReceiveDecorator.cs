@@ -22,14 +22,14 @@ public sealed class DoubleAttackEveryDamageReceiveDecorator : ICreature
         _creature.AttackOther(other);
     }
 
-    public void IncreaseAttack(Attack attack)
+    public void SetAttack(Attack attack)
     {
-        _creature.IncreaseAttack(attack);
+        _creature.SetAttack(attack);
     }
 
-    public void DecreaseAttack(Attack attack)
+    public void SetHp(Health health)
     {
-        _creature.DecreaseAttack(attack);
+        _creature.SetHp(health);
     }
 
     public void ReceiveAttack(Attack attack)
@@ -37,8 +37,7 @@ public sealed class DoubleAttackEveryDamageReceiveDecorator : ICreature
         _creature.ReceiveAttack(attack);
         if (IsAlive)
         {
-            // attack + attack = 2 * attack
-            IncreaseAttack(attack);
+            SetAttack(attack.Mult(2));
         }
     }
 }
