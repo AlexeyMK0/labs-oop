@@ -1,27 +1,23 @@
+using Itmo.ObjectOrientedProgramming.Lab3.Creatures.ModifierFactory;
 using Itmo.ObjectOrientedProgramming.Lab3.Modifiers;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.Creatures.Builders;
 
-public class ViciousWarriorBuilder : ICreatureBuilder
+internal sealed class ViciousWarriorBuilder : BaseCreatureBuilder
 {
-    private Health _health;
-
-    private Attack _attack;
-
-    public ICreatureBuilder WithHealth(Health health)
+    public ViciousWarriorBuilder()
     {
-        _health = health;
-        return this;
     }
 
-    public ICreatureBuilder WithAttack(Attack attack)
+    public override ICreature Build()
     {
-        _attack = attack;
-        return this;
-    }
+        // TODO: add factory in the constructor
+        ICreature currentCreature = new DoubleAttackEveryDamageReceiveDecorator(new SimpleCreature(Health, Attack));
+        foreach (IModifierFactory modifier in Modifiers)
+        {
+            currentCreature = modifier.Create(currentCreature);
+        }
 
-    public ICreature Build()
-    {
-        return new DoubleAttackEveryDamageReceiveDecorator(new SimpleCreature(_health, _attack));
+        return currentCreature;
     }
 }
