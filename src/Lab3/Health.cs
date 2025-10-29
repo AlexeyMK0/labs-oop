@@ -1,6 +1,6 @@
 namespace Itmo.ObjectOrientedProgramming.Lab3;
 
-public record struct Health
+public readonly record struct Health
 {
     public int Value { get; }
 
@@ -13,4 +13,10 @@ public record struct Health
     {
         return new Health(Value - attack.Value);
     }
+
+    public static bool operator <(Health left, Health right)
+        => left.Value < right.Value;
+
+    public static bool operator >(Health left, Health right)
+        => left.Value > right.Value;
 }
