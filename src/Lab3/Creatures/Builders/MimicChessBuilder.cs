@@ -8,7 +8,7 @@ internal sealed class MimicChessBuilder : BaseCreatureBuilder
     public override ICreature Build()
     {
         // TODO: Add factory
-        ICreature currentCreature = new StealHpDecorator(new StealAttackDecorator(new SimpleCreature(Health, Attack)));
+        ICreature currentCreature = new StealHpModifier(new StealAttackModifier(new SimpleCreature(Health, Attack)));
         foreach (IModifierFactory modifierFactory in Modifiers)
         {
             currentCreature = modifierFactory.Create(currentCreature);

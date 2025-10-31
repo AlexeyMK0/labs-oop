@@ -15,7 +15,7 @@ internal class UndyingNightmareBuilder : BaseCreatureBuilder
     public override ICreature Build()
     {
         // TODO: Add factory
-        ICreature currentCreature = new UndyingNightmareDecorator(
+        ICreature currentCreature = new UndyingNightmareModifier(
             new SimpleCreature(Health, Attack), _rebornHealth);
         foreach (IModifierFactory modifierFactory in Modifiers)
         {

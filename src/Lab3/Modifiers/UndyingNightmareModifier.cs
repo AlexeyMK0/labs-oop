@@ -2,13 +2,18 @@ using Itmo.ObjectOrientedProgramming.Lab3.Creatures;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.Modifiers;
 
-public sealed class DoubleAttackEveryDamageReceiveDecorator : ICreature
+public class UndyingNightmareModifier : ICreatureModifier
 {
     private readonly ICreature _creature;
 
-    public DoubleAttackEveryDamageReceiveDecorator(ICreature creature)
+    private readonly Health _rebornHealth;
+
+    private bool _wasKilled = false;
+
+    public UndyingNightmareModifier(ICreature creature, Health rebornHealth)
     {
         _creature = creature;
+        _rebornHealth = rebornHealth;
     }
 
     public Health Health => _creature.Health;
@@ -35,9 +40,15 @@ public sealed class DoubleAttackEveryDamageReceiveDecorator : ICreature
     public void ReceiveAttack(Attack attack)
     {
         _creature.ReceiveAttack(attack);
-        if (IsAlive)
+        if (!IsAlive && !_wasKilled)
         {
-            SetAttack(attack.Mult(2));
+            Reborn(_rebornHealth);
+            _wasKilled = true;
         }
+    }
+
+    private void Reborn(Health health)
+    {
+        SetHp(health);
     }
 }

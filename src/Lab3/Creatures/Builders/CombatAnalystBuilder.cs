@@ -15,7 +15,7 @@ internal sealed class CombatAnalystBuilder : BaseCreatureBuilder
     public override ICreature Build()
     {
         // TODO: add factory in the constructor
-        ICreature currentCreature = new IncreaseAttackEveryAttackDecorator(
+        ICreature currentCreature = new IncreaseAttackEveryAttackModifier(
             new SimpleCreature(Health, Attack),
             _everyTurnAttackIncrease);
 

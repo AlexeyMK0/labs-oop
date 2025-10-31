@@ -2,11 +2,11 @@ using Itmo.ObjectOrientedProgramming.Lab3.Creatures;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.Modifiers;
 
-public sealed class StealHpDecorator : ICreatureModifier
+public sealed class StealHpModifier : ICreatureModifier
 {
     private readonly ICreature _creature;
 
-    public StealHpDecorator(ICreature creature)
+    public StealHpModifier(ICreature creature)
     {
         _creature = creature;
     }

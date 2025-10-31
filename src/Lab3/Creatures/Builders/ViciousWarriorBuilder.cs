@@ -12,7 +12,7 @@ internal sealed class ViciousWarriorBuilder : BaseCreatureBuilder
     public override ICreature Build()
     {
         // TODO: add factory in the constructor
-        ICreature currentCreature = new DoubleAttackEveryDamageReceiveDecorator(new SimpleCreature(Health, Attack));
+        ICreature currentCreature = new DoubleAttackEveryDamageReceiveModifier(new SimpleCreature(Health, Attack));
         foreach (IModifierFactory modifier in Modifiers)
         {
             currentCreature = modifier.Create(currentCreature);

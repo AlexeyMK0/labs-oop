@@ -2,16 +2,13 @@ using Itmo.ObjectOrientedProgramming.Lab3.Creatures;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.Modifiers;
 
-public class IncreaseAttackEveryAttackDecorator : ICreature
+public sealed class DoubleAttackEveryDamageReceiveModifier : ICreature
 {
     private readonly ICreature _creature;
 
-    private readonly Attack _everyAttackIncrease;
-
-    public IncreaseAttackEveryAttackDecorator(ICreature creature, Attack everyAttackIncrease)
+    public DoubleAttackEveryDamageReceiveModifier(ICreature creature)
     {
         _creature = creature;
-        _everyAttackIncrease = everyAttackIncrease;
     }
 
     public Health Health => _creature.Health;
@@ -22,7 +19,6 @@ public class IncreaseAttackEveryAttackDecorator : ICreature
 
     public void AttackOther(ICreature other)
     {
-        SetAttack(Attack.Add(_everyAttackIncrease));
         _creature.AttackOther(other);
     }
 
@@ -39,5 +35,9 @@ public class IncreaseAttackEveryAttackDecorator : ICreature
     public void ReceiveAttack(Attack attack)
     {
         _creature.ReceiveAttack(attack);
+        if (IsAlive)
+        {
+            SetAttack(attack.Mult(2));
+        }
     }
 }

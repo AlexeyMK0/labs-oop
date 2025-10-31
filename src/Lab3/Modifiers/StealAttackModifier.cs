@@ -2,18 +2,13 @@ using Itmo.ObjectOrientedProgramming.Lab3.Creatures;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.Modifiers;
 
-public class UndyingNightmareDecorator : ICreatureModifier
+public sealed class StealAttackModifier : ICreatureModifier
 {
     private readonly ICreature _creature;
 
-    private readonly Health _rebornHealth;
-
-    private bool _wasKilled = false;
-
-    public UndyingNightmareDecorator(ICreature creature, Health rebornHealth)
+    public StealAttackModifier(ICreature creature)
     {
         _creature = creature;
-        _rebornHealth = rebornHealth;
     }
 
     public Health Health => _creature.Health;
@@ -24,6 +19,7 @@ public class UndyingNightmareDecorator : ICreatureModifier
 
     public void AttackOther(ICreature other)
     {
+        TryStealAttack(other);
         _creature.AttackOther(other);
     }
 
@@ -40,15 +36,13 @@ public class UndyingNightmareDecorator : ICreatureModifier
     public void ReceiveAttack(Attack attack)
     {
         _creature.ReceiveAttack(attack);
-        if (!IsAlive && !_wasKilled)
-        {
-            Reborn(_rebornHealth);
-            _wasKilled = true;
-        }
     }
 
-    private void Reborn(Health health)
+    private void TryStealAttack(ICreature other)
     {
-        SetHp(health);
+        if (other.Attack > _creature.Attack)
+        {
+            SetAttack(other.Attack);
+        }
     }
 }
