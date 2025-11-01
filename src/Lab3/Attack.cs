@@ -1,6 +1,6 @@
 namespace Itmo.ObjectOrientedProgramming.Lab3;
 
-public readonly struct Attack
+public readonly record struct Attack
 {
     public int Value { get; }
 
