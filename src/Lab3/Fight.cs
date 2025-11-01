@@ -21,9 +21,10 @@ public class Fight
         Table defendingTable = _table2;
         ICreature? attackingCreature = PickAttacking(attackingTable);
         ICreature? defendingCreature = PickDefending(defendingTable);
-        while (attackingCreature is not null && defendingCreature is not null)
+        while (defendingCreature is not null)
         {
-            attackingCreature.AttackOther(defendingCreature);
+            if (attackingCreature is not null)
+                attackingCreature.AttackOther(defendingCreature);
 
             (attackingTable, defendingTable) = (defendingTable, attackingTable);
             attackingCreature = PickAttacking(attackingTable);
@@ -33,11 +34,6 @@ public class Fight
         if (attackingCreature is not null)
         {
             return new FightResult.OneWin(attackingTable);
-        }
-
-        if (defendingCreature is not null)
-        {
-            return new FightResult.OneWin(defendingTable);
         }
 
         return new FightResult.Draw();
