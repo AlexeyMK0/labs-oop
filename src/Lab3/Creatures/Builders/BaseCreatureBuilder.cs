@@ -10,8 +10,6 @@ internal abstract class BaseCreatureBuilder : ICreatureBuilder
 
     protected Attack Attack { get; private set; }
 
-    protected IEnumerable<IModifierFactory> Modifiers => _modifiers;
-
     public ICreatureBuilder WithHealth(Health health)
     {
         Health = health;
@@ -30,5 +28,16 @@ internal abstract class BaseCreatureBuilder : ICreatureBuilder
         return this;
     }
 
-    public abstract ICreature Build();
+    public ICreature Build()
+    {
+        ICreature currentCreature = BuildCore();
+        foreach (IModifierFactory modifier in _modifiers)
+        {
+            currentCreature = modifier.Create(currentCreature);
+        }
+
+        return currentCreature;
+    }
+
+    protected abstract ICreature BuildCore();
 }

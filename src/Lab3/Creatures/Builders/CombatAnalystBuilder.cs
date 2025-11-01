@@ -1,4 +1,3 @@
-using Itmo.ObjectOrientedProgramming.Lab3.Creatures.ModifierFactory;
 using Itmo.ObjectOrientedProgramming.Lab3.Modifiers;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.Creatures.Builders;
@@ -12,18 +11,10 @@ internal sealed class CombatAnalystBuilder : BaseCreatureBuilder
         _everyTurnAttackIncrease = everyTurnAttackIncrease;
     }
 
-    public override ICreature Build()
+    protected override ICreature BuildCore()
     {
-        // TODO: add factory in the constructor
-        ICreature currentCreature = new IncreaseAttackEveryAttackModifier(
+        return new IncreaseAttackEveryAttackModifier(
             new SimpleCreature(Health, Attack),
             _everyTurnAttackIncrease);
-
-        foreach (IModifierFactory modifier in Modifiers)
-        {
-            currentCreature = modifier.Create(currentCreature);
-        }
-
-        return currentCreature;
     }
 }

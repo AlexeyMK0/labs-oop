@@ -1,19 +1,11 @@
-using Itmo.ObjectOrientedProgramming.Lab3.Creatures.ModifierFactory;
 using Itmo.ObjectOrientedProgramming.Lab3.Modifiers;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.Creatures.Builders;
 
 internal class AmuletMasterBuilder : BaseCreatureBuilder
 {
-    public override ICreature Build()
+    protected override ICreature BuildCore()
     {
-        ICreature currentCreature =
-            new MagicShieldModifier(new AttackMasteryModifier(new SimpleCreature(Health, Attack)));
-        foreach (IModifierFactory modifier in Modifiers)
-        {
-            currentCreature = modifier.Create(currentCreature);
-        }
-
-        return currentCreature;
+        return new MagicShieldModifier(new AttackMasteryModifier(new SimpleCreature(Health, Attack)));
     }
 }
