@@ -6,6 +6,7 @@ public readonly record struct Attack
 
     public Attack(int value)
     {
+        ArgumentOutOfRangeException.ThrowIfNegative(value, nameof(value));
         Value = value;
     }
 
