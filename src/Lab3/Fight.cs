@@ -1,6 +1,5 @@
 using Itmo.ObjectOrientedProgramming.Lab3.Creatures;
 using Itmo.ObjectOrientedProgramming.Lab3.TableModel;
-using System.Security.Cryptography;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3;
 
@@ -46,23 +45,11 @@ public class Fight
 
     private ICreature? PickAttacking(Table attackingTable)
     {
-        return RandomCreature(attackingTable.PossibleAttackingCreatures);
+        return attackingTable.TryGetAttackingCreature();
     }
 
     private ICreature? PickDefending(Table defendingTable)
     {
-        return RandomCreature(defendingTable.PossibleAttackTargets);
-    }
-
-    private ICreature? RandomCreature(IEnumerable<ICreature> creatures)
-    {
-        return RandomCreature(new List<ICreature>(creatures));
-    }
-
-    private ICreature? RandomCreature(List<ICreature> creatures)
-    {
-        return creatures.Count == 0
-            ? null
-            : creatures[RandomNumberGenerator.GetInt32(0, creatures.Count)];
+        return defendingTable.TryGetAttackTarget();
     }
 }
