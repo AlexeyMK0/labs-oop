@@ -44,4 +44,9 @@ public sealed class MagicShieldModifier : ICreatureModifier
 
         _creature.ReceiveAttack(attack);
     }
+
+    public ICreature Clone()
+    {
+        return new MagicShieldModifier(_creature.Clone());
+    }
 }

@@ -40,4 +40,9 @@ public sealed class DoubleAttackEveryDamageReceiveModifier : ICreature
             SetAttack(attack.Mult(2));
         }
     }
+
+    public ICreature Clone()
+    {
+        return new DoubleAttackEveryDamageReceiveModifier(_creature.Clone());
+    }
 }

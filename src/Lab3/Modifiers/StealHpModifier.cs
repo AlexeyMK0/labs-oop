@@ -38,6 +38,11 @@ public sealed class StealHpModifier : ICreatureModifier
         _creature.ReceiveAttack(attack);
     }
 
+    public ICreature Clone()
+    {
+        return new StealHpModifier(_creature.Clone());
+    }
+
     private void TryStealHp(ICreature other)
     {
         if (other.Health > _creature.Health)

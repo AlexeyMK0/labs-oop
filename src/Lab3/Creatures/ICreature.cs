@@ -15,4 +15,6 @@ public interface ICreature
     void SetHp(Health health);
 
     void ReceiveAttack(Attack attack);
+
+    ICreature Clone();
 }

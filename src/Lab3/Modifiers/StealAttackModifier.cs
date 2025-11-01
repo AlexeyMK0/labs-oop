@@ -38,6 +38,11 @@ public sealed class StealAttackModifier : ICreatureModifier
         _creature.ReceiveAttack(attack);
     }
 
+    public ICreature Clone()
+    {
+        return new StealAttackModifier(_creature.Clone());
+    }
+
     private void TryStealAttack(ICreature other)
     {
         if (other.Attack > _creature.Attack)

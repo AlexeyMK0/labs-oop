@@ -40,4 +40,9 @@ public class IncreaseAttackEveryAttackModifier : ICreature
     {
         _creature.ReceiveAttack(attack);
     }
+
+    public ICreature Clone()
+    {
+        return new IncreaseAttackEveryAttackModifier(_creature.Clone(), _everyAttackIncrease);
+    }
 }

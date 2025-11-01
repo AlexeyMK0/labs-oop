@@ -47,6 +47,11 @@ public class UndyingNightmareModifier : ICreatureModifier
         }
     }
 
+    public ICreature Clone()
+    {
+        return new UndyingNightmareModifier(_creature.Clone(), _rebornHealth);
+    }
+
     private void Reborn(Health health)
     {
         SetHp(health);

@@ -40,4 +40,9 @@ public sealed class AttackMasteryModifier : ICreatureModifier
     {
         _creature.ReceiveAttack(attack);
     }
+
+    public ICreature Clone()
+    {
+        return new AttackMasteryModifier(_creature.Clone());
+    }
 }

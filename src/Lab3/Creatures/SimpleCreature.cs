@@ -36,4 +36,9 @@ public sealed class SimpleCreature : ICreature
     {
         Health = health;
     }
+
+    public ICreature Clone()
+    {
+        return new SimpleCreature(Health, Attack);
+    }
 }
