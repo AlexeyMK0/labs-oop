@@ -11,6 +11,6 @@ public sealed class CombatAnalystBuilderFactory : ICreatureBuilderFactory
 
     public ICreatureBuilder CreateBuilder()
     {
-        return new CombatAnalystBuilder(_attackIncrease);
+        return new CombatAnalystBuilder(_attackIncrease).WithAttack(new Attack(2)).WithHealth(new Health(4));
     }
 }

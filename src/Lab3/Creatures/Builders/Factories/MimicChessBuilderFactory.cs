@@ -4,6 +4,6 @@ public sealed class MimicChessBuilderFactory : ICreatureBuilderFactory
 {
     public ICreatureBuilder CreateBuilder()
     {
-        return new MimicChessBuilder();
+        return new MimicChessBuilder().WithAttack(new Attack(1)).WithHealth(new Health(1));
     }
 }

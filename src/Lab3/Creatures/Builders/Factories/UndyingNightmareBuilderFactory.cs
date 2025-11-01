@@ -11,6 +11,6 @@ public sealed class UndyingNightmareBuilderFactory : ICreatureBuilderFactory
 
     public ICreatureBuilder CreateBuilder()
     {
-        return new UndyingNightmareBuilder(_rebornHealth);
+        return new UndyingNightmareBuilder(_rebornHealth).WithAttack(new Attack(4)).WithHealth(new Health(4));
     }
 }

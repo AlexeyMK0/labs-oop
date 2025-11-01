@@ -4,6 +4,6 @@ public sealed class ViciousWarriorBuilderFactory : ICreatureBuilderFactory
 {
     public ICreatureBuilder CreateBuilder()
     {
-        return new ViciousWarriorBuilder();
+        return new ViciousWarriorBuilder().WithAttack(new Attack(5)).WithHealth(new Health(2));
     }
 }
