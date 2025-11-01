@@ -19,7 +19,7 @@ public class CreatureTypesTest
         combatAnalyst.AttackOther(simpleCreature);
 
         // Assert
-        Assert.Equal(combatAnalyst.Attack, startAttack.Add(attackIncrease));
+        Assert.Equal(combatAnalyst.Attack, startAttack.IncreasedBy(attackIncrease));
     }
 
     [Fact]
@@ -70,7 +70,7 @@ public class CreatureTypesTest
         simpleCreature.AttackOther(viciousWarrior);
 
         // Assert
-        Assert.Equal(startWarriorAttack.Mult(2), viciousWarrior.Attack);
+        Assert.Equal(startWarriorAttack.MultipliedBy(2), viciousWarrior.Attack);
     }
 
     [Fact]
@@ -103,6 +103,6 @@ public class CreatureTypesTest
         amuletMaster.AttackOther(simpleCreature);
 
         // Assert
-        Assert.Equal(startCreatureHealth.ReceiveAttack(startMasterAttack.Mult(2)), simpleCreature.Health);
+        Assert.Equal(startCreatureHealth.ReceiveAttack(startMasterAttack.MultipliedBy(2)), simpleCreature.Health);
     }
 }

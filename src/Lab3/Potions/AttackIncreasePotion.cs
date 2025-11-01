@@ -13,7 +13,7 @@ public sealed class AttackIncreasePotion : IPotion
 
     public ICreature Apply(ICreature creature)
     {
-        creature.SetAttack(creature.Attack.Add(_attackIncrease));
+        creature.SetAttack(creature.Attack.IncreasedBy(_attackIncrease));
         return creature;
     }
 }

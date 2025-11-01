@@ -22,7 +22,7 @@ public class IncreaseAttackEveryAttackModifier : ICreature
 
     public void AttackOther(ICreature other)
     {
-        SetAttack(Attack.Add(_everyAttackIncrease));
+        SetAttack(Attack.IncreasedBy(_everyAttackIncrease));
         _creature.AttackOther(other);
     }
 

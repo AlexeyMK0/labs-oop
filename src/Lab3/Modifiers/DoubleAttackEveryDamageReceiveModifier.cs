@@ -37,7 +37,7 @@ public sealed class DoubleAttackEveryDamageReceiveModifier : ICreature
         _creature.ReceiveAttack(attack);
         if (IsAlive)
         {
-            SetAttack(Attack.Mult(2));
+            SetAttack(Attack.MultipliedBy(2));
         }
     }
 

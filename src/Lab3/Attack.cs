@@ -10,17 +10,17 @@ public readonly record struct Attack
         Value = value;
     }
 
-    public Attack Add(Attack other)
+    public Attack IncreasedBy(Attack other)
     {
         return new Attack(Value + other.Value);
     }
 
-    public Attack Sub(Attack other)
+    public Attack DecreasedBy(Attack other)
     {
         return new Attack(Value - other.Value);
     }
 
-    public Attack Mult(int koef)
+    public Attack MultipliedBy(int koef)
     {
         return new Attack(Value * koef);
     }
