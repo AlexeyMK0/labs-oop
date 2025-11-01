@@ -28,13 +28,15 @@ public class FightTest
         // Arrange
         var tableBuilder = new LimitedCreaturesTableBuilder(1);
         tableBuilder.AddCreature(new SimpleCreature(new Health(3), new Attack(5)));
+        Table t1 = tableBuilder.Build();
+        Table t2 = t1.Clone();
+        var fight = new Fight(t1, t2);
 
         // Act
-        Table t1 = tableBuilder.Build();
-        Table t2 = tableBuilder.Build();
+        FightResult result = fight.Emulate();
 
         // Assert
-        Assert.Throws<ArgumentException>(() =>
-            tableBuilder.AddCreature(new SimpleCreature(new Health(5), new Attack(5))));
+        FightResult.OneWin winResult = Assert.IsType<FightResult.OneWin>(result);
+        Assert.Equal(t1, winResult.WinnerTable);
     }
 }
