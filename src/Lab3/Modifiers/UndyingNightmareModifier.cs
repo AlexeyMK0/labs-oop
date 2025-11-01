@@ -2,7 +2,7 @@ using Itmo.ObjectOrientedProgramming.Lab3.Creatures;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.Modifiers;
 
-public class UndyingNightmareModifier : ICreatureModifier
+public class UndyingNightmareModifier : ICreature
 {
     private readonly ICreature _creature;
 

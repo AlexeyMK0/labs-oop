@@ -2,7 +2,7 @@ using Itmo.ObjectOrientedProgramming.Lab3.Creatures;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.Modifiers;
 
-public sealed class StealAttackModifier : ICreatureModifier
+public sealed class StealAttackModifier : ICreature
 {
     private readonly ICreature _creature;
 

@@ -2,7 +2,7 @@ using Itmo.ObjectOrientedProgramming.Lab3.Creatures;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.Modifiers;
 
-public sealed class AttackMasteryModifier : ICreatureModifier
+public sealed class AttackMasteryModifier : ICreature
 {
     private readonly ICreature _creature;
 

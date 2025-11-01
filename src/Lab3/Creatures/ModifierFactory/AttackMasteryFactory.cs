@@ -4,7 +4,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab3.Creatures.ModifierFactory;
 
 public sealed class AttackMasteryFactory : IModifierFactory
 {
-    public ICreatureModifier Create(ICreature creature)
+    public ICreature Create(ICreature creature)
     {
         return new AttackMasteryModifier(creature);
     }
