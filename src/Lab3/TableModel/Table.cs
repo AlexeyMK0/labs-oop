@@ -8,9 +8,9 @@ public class Table
 {
     private readonly List<ICreature> _creatures;
 
-    private Table(List<ICreature> creatures)
+    public Table(IReadOnlyCollection<ICreature> creatures)
     {
-        _creatures = creatures;
+        _creatures = new List<ICreature>(creatures);
     }
 
     public ICreature? TryGetAttackTarget()
@@ -50,16 +50,4 @@ public class Table
 
     private IEnumerable<ICreature> PossibleAttackingCreatures => _creatures.Where(
         c => c.IsAlive && c.Attack > Attack.Zero);
-
-    public abstract class TableBuilderBase
-    {
-        private readonly List<ICreature> _creatures = [];
-
-        public abstract void AddCreature(ICreature creature);
-
-        public Table Build()
-        {
-            return new Table(_creatures);
-        }
-    }
 }
