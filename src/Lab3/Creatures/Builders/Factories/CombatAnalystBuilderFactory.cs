@@ -2,9 +2,9 @@ namespace Itmo.ObjectOrientedProgramming.Lab3.Creatures.Builders.Factories;
 
 public sealed class CombatAnalystBuilderFactory : ICreatureBuilderFactory
 {
-    private static readonly Attack DefaultAttack = new Attack(2);
+    public Attack DefaultAttack { get; init; } = new Attack(2);
 
-    private static readonly Health DefaultHealth = new Health(4);
+    public Health DefaultHealth { get; init; } = new Health(4);
 
     private readonly Attack _attackIncrease;
 
