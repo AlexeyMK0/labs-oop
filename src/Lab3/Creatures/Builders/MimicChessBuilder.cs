@@ -1,4 +1,4 @@
-using Itmo.ObjectOrientedProgramming.Lab3.Modifiers;
+using Itmo.ObjectOrientedProgramming.Lab3.Creatures.CreatureTypes;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.Creatures.Builders;
 
@@ -6,6 +6,6 @@ internal sealed class MimicChessBuilder : BaseCreatureBuilder
 {
     protected override ICreature BuildCore()
     {
-        return new StealHpModifier(new StealAttackModifier(new SimpleCreature(Health, Attack)));
+        return new MimicChess(Health, Attack);
     }
 }

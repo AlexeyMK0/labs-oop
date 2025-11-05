@@ -1,4 +1,4 @@
-using Itmo.ObjectOrientedProgramming.Lab3.Modifiers;
+using Itmo.ObjectOrientedProgramming.Lab3.Creatures.CreatureTypes;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.Creatures.Builders;
 
@@ -13,7 +13,6 @@ internal class UndyingNightmareBuilder : BaseCreatureBuilder
 
     protected override ICreature BuildCore()
     {
-        return new UndyingNightmareModifier(
-            new SimpleCreature(Health, Attack), _rebornHealth);
+        return new UndyingNightmare(Health, Attack, _rebornHealth);
     }
 }

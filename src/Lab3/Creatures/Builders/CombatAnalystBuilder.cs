@@ -1,4 +1,4 @@
-using Itmo.ObjectOrientedProgramming.Lab3.Modifiers;
+using Itmo.ObjectOrientedProgramming.Lab3.Creatures.CreatureTypes;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.Creatures.Builders;
 
@@ -13,8 +13,6 @@ internal sealed class CombatAnalystBuilder : BaseCreatureBuilder
 
     protected override ICreature BuildCore()
     {
-        return new IncreaseAttackEveryAttackModifier(
-            new SimpleCreature(Health, Attack),
-            _everyTurnAttackIncrease);
+        return new CombatAnalyst(Health, Attack, _everyTurnAttackIncrease);
     }
 }
