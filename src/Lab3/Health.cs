@@ -11,12 +11,12 @@ public record Health
         Value = value;
     }
 
-    public Health Add(Health other)
+    public Health IncreasedBy(Health other)
     {
         return new Health(Value + other.Value);
     }
 
-    public Health Sub(Health other)
+    public Health DecreasedBy(Health other)
     {
         return new Health(Value - other.Value);
     }
