@@ -2,6 +2,8 @@ namespace Itmo.ObjectOrientedProgramming.Lab3;
 
 public record Health
 {
+    public static Health Zero => new Health(0);
+
     public int Value { get; }
 
     public Health(int value)

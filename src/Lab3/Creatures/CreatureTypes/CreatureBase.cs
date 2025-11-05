@@ -4,6 +4,11 @@ public abstract class CreatureBase : ICreature
 {
     protected CreatureBase(Health health, Attack attack)
     {
+        if (health < Health.Zero)
+        {
+            throw new ArgumentOutOfRangeException(nameof(health), health, "Character health less than zero.");
+        }
+
         Health = health;
         Attack = attack;
     }
