@@ -7,6 +7,9 @@ internal class AmuletMasterBuilder : BaseCreatureBuilder
 {
     protected override ICreature BuildCore()
     {
-        return new MagicShieldModifier(new AttackMasteryModifier(new AmuletMaster(Health, Attack)));
+        return new MagicShieldModifier(new AttackMasteryModifier(
+            new AmuletMaster(
+                Health ?? throw new ArgumentNullException(nameof(Health)),
+                Attack ?? throw new ArgumentNullException(nameof(Attack)))));
     }
 }

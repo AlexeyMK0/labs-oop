@@ -1,6 +1,6 @@
 namespace Itmo.ObjectOrientedProgramming.Lab3;
 
-public readonly record struct Health
+public record Health
 {
     public int Value { get; }
 

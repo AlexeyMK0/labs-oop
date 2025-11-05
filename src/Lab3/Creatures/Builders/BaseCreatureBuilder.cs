@@ -6,9 +6,9 @@ internal abstract class BaseCreatureBuilder : ICreatureBuilder
 {
     private readonly List<IModifierFactory> _modifiers = [];
 
-    protected Health Health { get; private set; }
+    protected Health? Health { get; private set; }
 
-    protected Attack Attack { get; private set; }
+    protected Attack? Attack { get; private set; }
 
     public ICreatureBuilder WithHealth(Health health)
     {

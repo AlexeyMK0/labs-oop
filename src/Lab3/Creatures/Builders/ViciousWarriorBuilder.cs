@@ -8,6 +8,9 @@ internal sealed class ViciousWarriorBuilder : BaseCreatureBuilder
 
     protected override ICreature BuildCore()
     {
-        return new ViciousWarrior(Health, Attack, DefaultMultiplyCoefficient);
+        return new ViciousWarrior(
+            Health ?? throw new ArgumentNullException(nameof(Health)),
+            Attack ?? throw new ArgumentNullException(nameof(Attack)),
+            DefaultMultiplyCoefficient);
     }
 }

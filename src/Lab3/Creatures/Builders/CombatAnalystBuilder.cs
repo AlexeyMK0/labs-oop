@@ -13,6 +13,9 @@ internal sealed class CombatAnalystBuilder : BaseCreatureBuilder
 
     protected override ICreature BuildCore()
     {
-        return new CombatAnalyst(Health, Attack, _everyTurnAttackIncrease);
+        return new CombatAnalyst(
+            Health ?? throw new ArgumentNullException(nameof(Health)),
+            Attack ?? throw new ArgumentNullException(nameof(Attack)),
+            _everyTurnAttackIncrease);
     }
 }

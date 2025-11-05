@@ -1,6 +1,6 @@
 namespace Itmo.ObjectOrientedProgramming.Lab3;
 
-public readonly record struct Attack
+public record Attack
 {
     public static Attack Zero { get; } = new Attack(0);
 

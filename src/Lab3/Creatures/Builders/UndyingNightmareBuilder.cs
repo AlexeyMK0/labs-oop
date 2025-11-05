@@ -13,6 +13,9 @@ internal class UndyingNightmareBuilder : BaseCreatureBuilder
 
     protected override ICreature BuildCore()
     {
-        return new UndyingNightmare(Health, Attack, _rebornHealth);
+        return new UndyingNightmare(
+            Health ?? throw new ArgumentNullException(nameof(Health)),
+            Attack ?? throw new ArgumentNullException(nameof(Attack)),
+            _rebornHealth);
     }
 }
