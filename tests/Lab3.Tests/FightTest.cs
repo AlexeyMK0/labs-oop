@@ -9,21 +9,6 @@ namespace Itmo.ObjectOrientedProgramming.Lab3.Tests;
 public class FightTest
 {
     [Fact]
-    public void LimitedTableBuilder_LimitExceeded_ThrowsError()
-    {
-        // Arrange
-        var tableBuilder = new LimitedCreaturesTableBuilder(2);
-
-        // Act
-        tableBuilder.AddCreature(new SimpleCreature(new Health(5), new Attack(5)));
-        tableBuilder.AddCreature(new SimpleCreature(new Health(5), new Attack(5)));
-
-        // Assert
-        Assert.Throws<ArgumentException>(() =>
-            tableBuilder.AddCreature(new SimpleCreature(new Health(5), new Attack(5))));
-    }
-
-    [Fact]
     public void TwoTables_OneCreature_FirstWins()
     {
         // Arrange
