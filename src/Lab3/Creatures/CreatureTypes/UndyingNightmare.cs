@@ -8,10 +8,14 @@ public class UndyingNightmare : CreatureBase
 
     private bool _wasKilled;
 
-    public UndyingNightmare(Health health, Attack attack, Health rebornHealth) : base(health, attack)
+    public UndyingNightmare(Health health, Attack attack, Health rebornHealth) : this(health, attack, rebornHealth, false)
+    {
+    }
+
+    private UndyingNightmare(Health health, Attack attack, Health rebornHealth, bool wasKilled) : base(health, attack)
     {
         _rebornHealth = rebornHealth;
-        _wasKilled = false;
+        _wasKilled = wasKilled;
     }
 
     public override void ReceiveAttack(Attack attack)
@@ -31,6 +35,6 @@ public class UndyingNightmare : CreatureBase
 
     private void Reborn(Health rebornHealth)
     {
-        SetHp(rebornHealth);
+        SetHealth(rebornHealth);
     }
 }

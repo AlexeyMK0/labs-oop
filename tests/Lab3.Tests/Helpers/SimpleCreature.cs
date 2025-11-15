@@ -35,7 +35,7 @@ public sealed class SimpleCreature : ICreature
         Attack = attack;
     }
 
-    public void SetHp(Health health)
+    public void SetHealth(Health health)
     {
         Health = health;
     }

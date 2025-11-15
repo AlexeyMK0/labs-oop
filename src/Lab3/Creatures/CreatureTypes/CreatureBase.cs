@@ -31,7 +31,7 @@ public abstract class CreatureBase : ICreature
         Attack = attack;
     }
 
-    public void SetHp(Health health)
+    public void SetHealth(Health health)
     {
         Health = health;
     }

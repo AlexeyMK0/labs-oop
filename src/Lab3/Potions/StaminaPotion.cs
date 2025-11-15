@@ -14,7 +14,7 @@ public sealed class StaminaPotion : IPotion
 
     public ICreature Apply(ICreature creature)
     {
-        creature.SetHp(creature.Health.IncreasedBy(_healthRecovery));
+        creature.SetHealth(creature.Health.IncreasedBy(_healthRecovery));
         return creature;
     }
 }

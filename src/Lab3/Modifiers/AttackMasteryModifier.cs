@@ -32,9 +32,9 @@ public sealed class AttackMasteryModifier : ICreature
         _creature.SetAttack(attack);
     }
 
-    public void SetHp(Health health)
+    public void SetHealth(Health health)
     {
-        _creature.SetHp(health);
+        _creature.SetHealth(health);
     }
 
     public void ReceiveAttack(Attack attack)

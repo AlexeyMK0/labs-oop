@@ -32,7 +32,7 @@ public class MimicChess : CreatureBase
     {
         if (other.Health > Health)
         {
-            SetHp(other.Health);
+            SetHealth(other.Health);
         }
     }
 }

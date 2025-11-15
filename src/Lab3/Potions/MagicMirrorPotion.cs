@@ -11,7 +11,7 @@ public sealed class MagicMirrorPotion : IPotion
         Attack attack = creature.Attack;
         var newHealth = new Health(attack.Value);
         var newAttack = new Attack(health.Value);
-        creature.SetHp(newHealth);
+        creature.SetHealth(newHealth);
         creature.SetAttack(newAttack);
         return creature;
     }

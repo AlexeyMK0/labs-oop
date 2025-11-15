@@ -1,7 +1,7 @@
 using Itmo.ObjectOrientedProgramming.Lab3.Creatures;
 using Itmo.ObjectOrientedProgramming.Lab3.Potions;
+using Itmo.ObjectOrientedProgramming.Lab3.TableModel.CreatureSelector;
 using Itmo.ObjectOrientedProgramming.Lab3.ValueObjects;
-using System.Security.Cryptography;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.TableModel;
 
@@ -9,32 +9,30 @@ public class Table
 {
     private readonly List<ICreature> _creatures;
 
-    public Table(IReadOnlyCollection<ICreature> creatures)
+    private readonly ICreatureSelector _attackingSelector;
+
+    private readonly ICreatureSelector _defendingSelector;
+
+    public Table(IEnumerable<ICreature> creatures, ICreatureSelector attackingSelector, ICreatureSelector defendingSelector)
     {
         _creatures = new List<ICreature>(creatures);
+        _attackingSelector = attackingSelector;
+        _defendingSelector = defendingSelector;
     }
 
     public ICreature? TryGetAttackTarget()
     {
-        var possibleAttackTargets = PossibleAttackTargets.ToList();
-        if (possibleAttackTargets.Count == 0)
-            return null;
-
-        return possibleAttackTargets[RandomNumberGenerator.GetInt32(0, possibleAttackTargets.Count)];
+        return _defendingSelector.SelectCreature(PossibleAttackTargets);
     }
 
     public ICreature? TryGetAttackingCreature()
     {
-        var possibleAttackingCreatures = PossibleAttackingCreatures.ToList();
-        if (possibleAttackingCreatures.Count == 0)
-            return null;
-
-        return possibleAttackingCreatures[RandomNumberGenerator.GetInt32(0, possibleAttackingCreatures.Count)];
+        return _attackingSelector.SelectCreature(PossibleAttackingCreatures);
     }
 
     public Table Clone()
     {
-        return new Table(_creatures.Select(creature => creature.Clone()).ToList());
+        return new Table(_creatures.Select(creature => creature.Clone()),  _attackingSelector, _defendingSelector);
     }
 
     public ICreature ApplyPotion(IPotion potion, ICreature creature)

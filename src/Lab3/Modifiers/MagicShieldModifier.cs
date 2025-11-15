@@ -7,11 +7,16 @@ public sealed class MagicShieldModifier : ICreature
 {
     private readonly ICreature _creature;
 
-    private bool _isUsed = false;
+    private bool _isUsed;
 
-    public MagicShieldModifier(ICreature creature)
+    public MagicShieldModifier(ICreature creature) : this(creature, false)
+    {
+    }
+
+    private MagicShieldModifier(ICreature creature, bool isUsed)
     {
         _creature = creature;
+        _isUsed = isUsed;
     }
 
     public Health Health => _creature.Health;
@@ -30,9 +35,9 @@ public sealed class MagicShieldModifier : ICreature
         _creature.SetAttack(attack);
     }
 
-    public void SetHp(Health health)
+    public void SetHealth(Health health)
     {
-        _creature.SetHp(health);
+        _creature.SetHealth(health);
     }
 
     public void ReceiveAttack(Attack attack)
@@ -48,6 +53,6 @@ public sealed class MagicShieldModifier : ICreature
 
     public ICreature Clone()
     {
-        return new MagicShieldModifier(_creature.Clone());
+        return new MagicShieldModifier(_creature.Clone(), _isUsed);
     }
 }

@@ -14,7 +14,7 @@ public interface ICreature
 
     void SetAttack(Attack attack);
 
-    void SetHp(Health health);
+    void SetHealth(Health health);
 
     void ReceiveAttack(Attack attack);
 
