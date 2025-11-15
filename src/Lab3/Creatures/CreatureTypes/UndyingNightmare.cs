@@ -30,7 +30,7 @@ public class UndyingNightmare : CreatureBase
 
     public override ICreature Clone()
     {
-        return new UndyingNightmare(Health, Attack, _rebornHealth);
+        return new UndyingNightmare(Health, Attack, _rebornHealth, _wasKilled);
     }
 
     private void Reborn(Health rebornHealth)
