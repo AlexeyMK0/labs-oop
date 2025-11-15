@@ -1,3 +1,5 @@
+using Itmo.ObjectOrientedProgramming.Lab3.ValueObjects;
+
 namespace Itmo.ObjectOrientedProgramming.Lab3.Creatures.CreatureTypes;
 
 public abstract class CreatureBase : ICreature
@@ -36,7 +38,7 @@ public abstract class CreatureBase : ICreature
 
     public virtual void ReceiveAttack(Attack attack)
     {
-        SetHp(Health.ReceiveAttack(attack));
+        Health = Health.ReceiveAttack(attack);
     }
 
     public abstract ICreature Clone();

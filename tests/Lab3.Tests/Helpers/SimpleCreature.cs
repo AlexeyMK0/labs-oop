@@ -1,4 +1,7 @@
-namespace Itmo.ObjectOrientedProgramming.Lab3.Creatures;
+using Itmo.ObjectOrientedProgramming.Lab3.Creatures;
+using Itmo.ObjectOrientedProgramming.Lab3.ValueObjects;
+
+namespace Itmo.ObjectOrientedProgramming.Lab3.Tests.Helpers;
 
 public sealed class SimpleCreature : ICreature
 {

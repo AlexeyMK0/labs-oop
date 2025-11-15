@@ -1,3 +1,5 @@
+using Itmo.ObjectOrientedProgramming.Lab3.ValueObjects;
+
 namespace Itmo.ObjectOrientedProgramming.Lab3.Creatures.CreatureTypes;
 
 public class MimicChess : CreatureBase

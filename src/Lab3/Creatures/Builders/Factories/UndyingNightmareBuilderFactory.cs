@@ -1,3 +1,5 @@
+using Itmo.ObjectOrientedProgramming.Lab3.ValueObjects;
+
 namespace Itmo.ObjectOrientedProgramming.Lab3.Creatures.Builders.Factories;
 
 public sealed class UndyingNightmareBuilderFactory : ICreatureBuilderFactory

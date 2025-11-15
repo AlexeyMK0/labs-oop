@@ -1,6 +1,6 @@
 using Itmo.ObjectOrientedProgramming.Lab3.TableModel;
 
-namespace Itmo.ObjectOrientedProgramming.Lab3;
+namespace Itmo.ObjectOrientedProgramming.Lab3.FightModel;
 
 public abstract record FightResult
 {

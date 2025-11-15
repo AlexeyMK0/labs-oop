@@ -1,5 +1,7 @@
 using Itmo.ObjectOrientedProgramming.Lab3.Creatures;
 using Itmo.ObjectOrientedProgramming.Lab3.Potions;
+using Itmo.ObjectOrientedProgramming.Lab3.Tests.Helpers;
+using Itmo.ObjectOrientedProgramming.Lab3.ValueObjects;
 using Xunit;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.Tests;

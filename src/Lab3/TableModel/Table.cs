@@ -1,5 +1,6 @@
 using Itmo.ObjectOrientedProgramming.Lab3.Creatures;
 using Itmo.ObjectOrientedProgramming.Lab3.Potions;
+using Itmo.ObjectOrientedProgramming.Lab3.ValueObjects;
 using System.Security.Cryptography;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.TableModel;

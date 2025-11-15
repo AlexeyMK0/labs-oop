@@ -1,4 +1,4 @@
-namespace Itmo.ObjectOrientedProgramming.Lab3;
+namespace Itmo.ObjectOrientedProgramming.Lab3.ValueObjects;
 
 public record Attack
 {

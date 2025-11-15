@@ -1,4 +1,5 @@
 using Itmo.ObjectOrientedProgramming.Lab3.Creatures.CreatureTypes;
+using Itmo.ObjectOrientedProgramming.Lab3.ValueObjects;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.Creatures.Builders;
 
