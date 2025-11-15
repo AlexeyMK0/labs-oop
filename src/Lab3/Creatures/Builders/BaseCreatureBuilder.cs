@@ -13,6 +13,11 @@ internal abstract class BaseCreatureBuilder : ICreatureBuilder
 
     public ICreatureBuilder WithHealth(Health health)
     {
+        if (health < Health.Zero)
+        {
+            throw new ArgumentOutOfRangeException(nameof(health), health, "Character Health cannot be less than zero.");
+        }
+
         Health = health;
         return this;
     }

@@ -32,7 +32,7 @@ public class Table
 
     public Table Clone()
     {
-        return new Table(_creatures.Select(creature => creature.Clone()),  _attackingSelector, _defendingSelector);
+        return new Table(_creatures.Select(creature => creature.Clone()), _attackingSelector, _defendingSelector);
     }
 
     public ICreature ApplyPotion(IPotion potion, ICreature creature)

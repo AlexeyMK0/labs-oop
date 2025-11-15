@@ -38,6 +38,6 @@ public sealed class LimitedCreaturesTableBuilder : ITableBuilder
 
     public Table Build()
     {
-        return new Table(_creatures,  _attackingSelector, _defendingSelector);
+        return new Table(_creatures, _attackingSelector, _defendingSelector);
     }
 }
