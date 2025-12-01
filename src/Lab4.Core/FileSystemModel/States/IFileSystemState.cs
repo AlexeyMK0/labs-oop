@@ -7,19 +7,15 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.States;
 
 public interface IFileSystemState
 {
-    IDirectory? WorkingDirectory { get; }
+    FindFileResult FindFile(string path, FileSystemCore core);
 
-    FindFileResult FindFile(string path);
-
-    FindDirectoryResult FindDirectory(string path);
+    FindDirectoryResult FindDirectory(string path, FileSystemCore core);
 
     bool Connect(IFileSystemBuilder builder, FileSystemCore core);
 
     bool Disconnect(FileSystemCore core);
 
     bool ChangeDirectory(IDirectory newDirectory, FileSystemCore core);
-
-    bool TreeList(int depth, FileSystemCore core);
 
     bool MoveFile(IFile moveTarget, IDirectory destinationFolder, FileSystemCore core);
 

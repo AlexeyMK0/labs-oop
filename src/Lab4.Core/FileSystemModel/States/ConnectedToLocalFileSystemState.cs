@@ -10,11 +10,10 @@ public class ConnectedToLocalFileSystemState : IFileSystemState
 {
     private readonly IPathResolver _resolver;
 
-    public IDirectory WorkingDirectory { get; private set; }
-
-    public ConnectedToLocalFileSystemState(IDirectory workingDirectory, IPathResolver resolver)
+    public ConnectedToLocalFileSystemState(IDirectory workingDirectory, IPathResolver resolver, FileSystemCore core)
     {
-        WorkingDirectory = workingDirectory;
+        core.UpdateDirectory(workingDirectory);
+        core.UpdateResolver(resolver);
         _resolver = resolver;
     }
 
@@ -26,16 +25,18 @@ public class ConnectedToLocalFileSystemState : IFileSystemState
     public bool Disconnect(FileSystemCore core)
     {
         core.UpdateState(new FileSystemDisconnectedState());
+        core.Disconnect();
         return true;
     }
 
     // TODO: add result type
     // TODO: maybe add responsibility chain
-    public FindFileResult FindFile(string path)
+    public FindFileResult FindFile(string path, FileSystemCore core)
     {
+        // TODO: remove this logic
         if (!_resolver.IsRooted(path))
         {
-            path = _resolver.MakePathAbsolute(path, WorkingDirectory);
+            path = _resolver.AssurePathIsAbsolute(path, GetWorkingDirectory(core));
         }
 
         return File.Exists(path)
@@ -43,11 +44,11 @@ public class ConnectedToLocalFileSystemState : IFileSystemState
             : new FindFileResult.FileNotFound();
     }
 
-    public FindDirectoryResult FindDirectory(string path)
+    public FindDirectoryResult FindDirectory(string path, FileSystemCore core)
     {
         if (!_resolver.IsRooted(path))
         {
-            path = _resolver.MakePathAbsolute(path, WorkingDirectory);
+            path = _resolver.AssurePathIsAbsolute(path, GetWorkingDirectory(core));
         }
 
         return Directory.Exists(path)
@@ -57,20 +58,15 @@ public class ConnectedToLocalFileSystemState : IFileSystemState
 
     public bool ChangeDirectory(IDirectory newDirectory, FileSystemCore core)
     {
-        WorkingDirectory = newDirectory;
+        core.UpdateDirectory(newDirectory);
         return true;
-    }
-
-    public bool TreeList(int depth, FileSystemCore core)
-    {
-        throw new NotImplementedException();
     }
 
     public bool MoveFile(IFile moveTarget, IDirectory destinationFolder, FileSystemCore core)
     {
         File.Move(
             moveTarget.AbsolutePath,
-            _resolver.MakePathAbsolute(moveTarget.Name, destinationFolder));
+            _resolver.AssurePathIsAbsolute(moveTarget.Name, destinationFolder));
         return true;
     }
 
@@ -78,7 +74,7 @@ public class ConnectedToLocalFileSystemState : IFileSystemState
     {
         File.Copy(
             copyTarget.AbsolutePath,
-            _resolver.MakePathAbsolute(copyTarget.Name, destinationFolder));
+            _resolver.AssurePathIsAbsolute(copyTarget.Name, destinationFolder));
         return true;
     }
 
@@ -93,6 +89,11 @@ public class ConnectedToLocalFileSystemState : IFileSystemState
         newFileName = _resolver.PathToRenamedFile(newFileName, renameTarget);
         File.Move(renameTarget.AbsolutePath, newFileName);
         return true;
+    }
+
+    private IDirectory GetWorkingDirectory(FileSystemCore core)
+    {
+        return core.WorkingDirectory ?? throw new InvalidOperationException("core.WorkingDirectory is null");
     }
 
     /*public bool ChangeDirectory(IDirectory newDirectory, FileSystemCore core)

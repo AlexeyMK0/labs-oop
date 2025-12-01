@@ -18,7 +18,7 @@ public class LocalFileSystemBuilder : IFileSystemBuilder
     public IFileSystemState Build(FileSystemCore core)
     {
         string path = _path ?? throw new NullReferenceException($"{nameof(_path)} is null");
-        return new ConnectedToLocalFileSystemState(LocalFileSystemDirectory.FromAbsolutePath(path), _resolver);
+        return new ConnectedToLocalFileSystemState(LocalFileSystemDirectory.FromAbsolutePath(path), _resolver, core);
     }
 
     public IFileSystemBuilder WithPath(string path)

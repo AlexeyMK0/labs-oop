@@ -24,6 +24,6 @@ public class LocalFileSystemFile : IFile
 
     public void Accept(IFileSystemEntryVisitor visitor)
     {
-        throw new NotImplementedException();
+        visitor.Accept(this);
     }
 }

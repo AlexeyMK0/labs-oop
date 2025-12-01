@@ -25,11 +25,6 @@ public class FileSystemDisconnectedState : IFileSystemState
         return false;
     }
 
-    public bool TreeList(int depth, FileSystemCore core)
-    {
-        return false;
-    }
-
     public bool MoveFile(IFile moveTarget, IDirectory destinationFolder, FileSystemCore core)
     {
         return false;
@@ -40,12 +35,12 @@ public class FileSystemDisconnectedState : IFileSystemState
         return false;
     }
 
-    public FindFileResult FindFile(string path)
+    public FindFileResult FindFile(string path, FileSystemCore core)
     {
         return new FindFileResult.UnsupportedOperation();
     }
 
-    public FindDirectoryResult FindDirectory(string path)
+    public FindDirectoryResult FindDirectory(string path, FileSystemCore core)
     {
         return new FindDirectoryResult.UnsupportedOperation();
     }

@@ -10,7 +10,7 @@ public class LocalFileSystemPathResolver : IPathResolver
         return Path.IsPathRooted(path);
     }
 
-    public string MakePathAbsolute(string path, IDirectory whereToPut)
+    public string AssurePathIsAbsolute(string path, IDirectory whereToPut)
     {
         return IsRooted(path) ? path : Path.Combine(whereToPut.AbsolutePath, path);
     }

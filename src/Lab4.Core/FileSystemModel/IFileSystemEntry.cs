@@ -4,5 +4,7 @@ public interface IFileSystemEntry
 {
     string AbsolutePath { get; }
 
+    string Name { get; }
+
     void Accept(IFileSystemEntryVisitor visitor);
 }

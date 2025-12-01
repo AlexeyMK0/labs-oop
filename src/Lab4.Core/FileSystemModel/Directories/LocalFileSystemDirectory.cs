@@ -1,8 +1,12 @@
+using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Files;
+
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Directories;
 
 public class LocalFileSystemDirectory : IDirectory
 {
     public string AbsolutePath { get; }
+
+    public string Name => Path.GetFileName(AbsolutePath);
 
     private LocalFileSystemDirectory(string absolutePath)
     {
@@ -21,11 +25,13 @@ public class LocalFileSystemDirectory : IDirectory
 
     public void Accept(IFileSystemEntryVisitor visitor)
     {
-        throw new NotImplementedException();
+        visitor.Accept(this);
     }
 
-    public IEnumerable<IFileSystemEntry> GetEntries()
-    {
-        throw new NotImplementedException();
-    }
+    public IEnumerable<IFileSystemEntry> Entries =>
+        Directory.EnumerateFiles(AbsolutePath)
+            .Select((path, ind) => (IFileSystemEntry)LocalFileSystemFile.FromAbsolutePath(path))
+            .Union(
+                Directory.EnumerateDirectories(AbsolutePath)
+                    .Select((path, ind) => LocalFileSystemDirectory.FromAbsolutePath(path)));
 }

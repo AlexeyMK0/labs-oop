@@ -7,7 +7,7 @@ public interface IPathResolver
 {
     bool IsRooted(string path);
 
-    string MakePathAbsolute(string path, IDirectory whereToPut);
+    string AssurePathIsAbsolute(string path, IDirectory whereToPut);
 
     string PathToRenamedFile(string fileName, IFile whereToPut);
 }

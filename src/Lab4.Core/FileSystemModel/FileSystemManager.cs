@@ -28,8 +28,8 @@ public class FileSystemManager
 
     public bool TryMoveFile(string sourceFileName, string destinationFolder)
     {
-        FindFileResult fileFindResult = _fileSystemCore.State.FindFile(sourceFileName);
-        FindDirectoryResult directoryFindResult = _fileSystemCore.State.FindDirectory(destinationFolder);
+        FindFileResult fileFindResult = _fileSystemCore.State.FindFile(sourceFileName, _fileSystemCore);
+        FindDirectoryResult directoryFindResult = _fileSystemCore.State.FindDirectory(destinationFolder, _fileSystemCore);
         if (fileFindResult is not FindFileResult.Success foundFile
             || directoryFindResult is not FindDirectoryResult.Success foundDirectory)
         {
@@ -41,8 +41,8 @@ public class FileSystemManager
 
     public bool TryCopyFile(string sourceFileName, string destinationFolder)
     {
-        FindFileResult fileFindResult = _fileSystemCore.State.FindFile(sourceFileName);
-        FindDirectoryResult directoryFindResult = _fileSystemCore.State.FindDirectory(destinationFolder);
+        FindFileResult fileFindResult = _fileSystemCore.State.FindFile(sourceFileName, _fileSystemCore);
+        FindDirectoryResult directoryFindResult = _fileSystemCore.State.FindDirectory(destinationFolder, _fileSystemCore);
         if (fileFindResult is not FindFileResult.Success foundFile
             || directoryFindResult is not FindDirectoryResult.Success foundDirectory)
         {
@@ -54,7 +54,7 @@ public class FileSystemManager
 
     public bool TryDeleteFile(string deleteTarget)
     {
-        FindFileResult fileFindResult = _fileSystemCore.State.FindFile(deleteTarget);
+        FindFileResult fileFindResult = _fileSystemCore.State.FindFile(deleteTarget, _fileSystemCore);
         if (fileFindResult is not FindFileResult.Success foundFile)
         {
             return false;
@@ -65,7 +65,7 @@ public class FileSystemManager
 
     public RenameResult TryRenameFile(string pathToFile, string newFileName)
     {
-        FindFileResult fileFindResult = _fileSystemCore.State.FindFile(pathToFile);
+        FindFileResult fileFindResult = _fileSystemCore.State.FindFile(pathToFile, _fileSystemCore);
         if (fileFindResult is not FindFileResult.Success foundFile)
         {
             return new RenameResult.FileNotFound();
