@@ -1,4 +1,7 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Directories;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Files;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Managers;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.States.ResultTypes;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.ResultTypes;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.ResultTypes.FailureReasons.CommonReasons;
@@ -11,32 +14,31 @@ public class MoveFileCommand : ICommand
 
     private readonly string _whereToPut;
 
-    private readonly FileSystemCore _fileSystemCore;
-
-    public MoveFileCommand(string fileToMove, string whereToPut, FileSystemCore fileSystemCore)
+    public MoveFileCommand(string fileToMove, string whereToPut)
     {
         _fileToMove = fileToMove;
         _whereToPut = whereToPut;
-        _fileSystemCore = fileSystemCore;
     }
 
-    public CommandResult Execute()
+    public CommandResult Execute(FileSystemCore fileSystemCore)
     {
         // TODO: check on file collision
-        FindFileResult fileFindResult = _fileSystemCore.State.FindFile(_fileToMove, _fileSystemCore);
-        FindDirectoryResult directoryFindResult =
-            _fileSystemCore.State.FindDirectory(_whereToPut, _fileSystemCore);
+        // TODO: create responsibility chain
+        FindFileManagerResult findFileManagerResult = fileSystemCore.State.GetManager(fileSystemCore);
+        if (findFileManagerResult is not FindFileManagerResult.Success foundManager)
+            return new CommandResult.Failure(new FileSystemDisconnectedFailure());
 
-        if (fileFindResult is not FindFileResult.Success foundFile)
+        IFileSystemManager manager = foundManager.FileSystemManager;
+
+        IFile? foundFile = manager.FindFile(_fileToMove);
+        if (foundFile is null)
             return new CommandResult.Failure(new FileNotFoundFailure(_fileToMove));
-        if (directoryFindResult is not FindDirectoryResult.Success foundDirectory)
+
+        IDirectory? foundDirectory = manager.FindDirectory(_whereToPut);
+        if (foundDirectory is null)
             return new CommandResult.Failure(new DirectoryNotFoundFailure(_whereToPut));
 
-        if (_fileSystemCore.State.MoveFile(foundFile.File, foundDirectory.Directory, _fileSystemCore) is false)
-        {
-            return new CommandResult.Failure(new FileSystemDisconnectedFailure());
-        }
-
+        manager.MoveFile(foundFile, foundDirectory);
         return new CommandResult.Success();
     }
 }

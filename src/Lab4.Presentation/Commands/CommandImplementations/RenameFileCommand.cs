@@ -1,4 +1,6 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Files;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Managers;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.States.ResultTypes;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.ResultTypes;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.ResultTypes.FailureReasons.CommonReasons;
@@ -11,28 +13,27 @@ public class RenameFileCommand : ICommand
 
     private readonly string _newName;
 
-    private readonly FileSystemCore _fileSystemCore;
-
-    public RenameFileCommand(string fileToRename, string newName, FileSystemCore core)
+    public RenameFileCommand(string fileToRename, string newName)
     {
         _fileToRename = fileToRename;
         _newName = newName;
-        _fileSystemCore = core;
     }
 
-    public CommandResult Execute()
+    public CommandResult Execute(FileSystemCore fileSystemCore)
     {
         // TODO: check for file colision
-        FindFileResult fileFindResult = _fileSystemCore.State.FindFile(_fileToRename, _fileSystemCore);
+        FindFileManagerResult findFileManagerResult = fileSystemCore.State.GetManager(fileSystemCore);
+        if (findFileManagerResult is not FindFileManagerResult.Success foundManager)
+            return new CommandResult.Failure(new FileSystemDisconnectedFailure());
 
-        if (fileFindResult is not FindFileResult.Success foundFile)
+        IFileSystemManager manager = foundManager.FileSystemManager;
+
+        IFile? foundFile = manager.FindFile(_fileToRename);
+        if (foundFile is null)
             return new CommandResult.Failure(new FileNotFoundFailure(_fileToRename));
 
-        if (_fileSystemCore.State.RenameFile(foundFile.File, _newName, _fileSystemCore) is false)
-        {
-            return new CommandResult.Failure(new FileSystemDisconnectedFailure());
-        }
-
+        // TODO: check if _newName is not path
+        manager.RenameFile(foundFile, _newName);
         return new CommandResult.Success();
     }
 }

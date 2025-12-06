@@ -9,6 +9,11 @@ public class FileSystemDisconnectedState : IFileSystemState
 {
     public IDirectory? WorkingDirectory => null;
 
+    public FindFileManagerResult GetManager(FileSystemCore core)
+    {
+        return new FindFileManagerResult.UnsupportedOperation();
+    }
+
     public bool Connect(IFileSystemBuilder builder, FileSystemCore core)
     {
         core.UpdateState(builder.Build(core));

@@ -6,16 +6,9 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.CommandImple
 
 public class DisconnectCommand : ICommand
 {
-    private readonly FileSystemCore _core;
-
-    public DisconnectCommand(FileSystemCore core)
+    public CommandResult Execute(FileSystemCore fileSystemCore)
     {
-        _core = core;
-    }
-
-    public CommandResult Execute()
-    {
-        if (_core.State.Disconnect(_core))
+        if (fileSystemCore.State.Disconnect(fileSystemCore))
         {
             return new CommandResult.Failure(new FileSystemDisconnectedFailure());
         }

@@ -9,19 +9,16 @@ public class ConnectCommand : ICommand
 {
     private readonly IFileSystemBuilder _builder;
 
-    private readonly FileSystemCore _core;
-
-    public ConnectCommand(string connectionAddress, IFileSystemBuilder builder,  FileSystemCore core)
+    public ConnectCommand(string connectionAddress, IFileSystemBuilder builder)
     {
         _builder = builder.WithPath(connectionAddress);
-        _core = core;
     }
 
-    public CommandResult Execute()
+    public CommandResult Execute(FileSystemCore fileSystemCore)
     {
-        if (_core.State.Connect(_builder, _core) is false)
+        if (fileSystemCore.State.Connect(_builder, fileSystemCore) is false)
         {
-            return new CommandResult.Failure(new AlreadyConnectedFailure(_core.GetDirectory().AbsolutePath));
+            return new CommandResult.Failure(new AlreadyConnectedFailure(fileSystemCore.GetDirectory().AbsolutePath));
         }
 
         return new CommandResult.Success();

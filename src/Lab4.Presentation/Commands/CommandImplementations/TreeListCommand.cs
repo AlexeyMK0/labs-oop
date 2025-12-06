@@ -12,8 +12,6 @@ public class TreeListCommand : ICommand
 
     private readonly IFileSystemEntryFormatter _formatter;
 
-    private readonly FileSystemCore _core;
-
     private readonly TextWriter _textWriter;
 
     private readonly int _maxDepth;
@@ -22,24 +20,22 @@ public class TreeListCommand : ICommand
         int maxDepth,
         char tabIcon,
         IFileSystemEntryFormatter formatter,
-        FileSystemCore core,
         TextWriter textWriter)
     {
         _tabIcon = tabIcon;
         _formatter = formatter;
-        _core = core;
         _textWriter = textWriter;
         _maxDepth = maxDepth;
     }
 
-    public CommandResult Execute()
+    public CommandResult Execute(FileSystemCore fileSystemCore)
     {
-        if (_core.WorkingDirectory is null)
+        if (fileSystemCore.WorkingDirectory is null)
         {
             return new CommandResult.Failure(new WorkingDirectoryNotFoundFailure());
         }
 
-        IDirectory directory = _core.WorkingDirectory;
+        IDirectory directory = fileSystemCore.WorkingDirectory;
         var visitor = new HierarchyPrintingFileSystemVisitor(_tabIcon, _formatter, _maxDepth);
 
         directory.Accept(visitor);

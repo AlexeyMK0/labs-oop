@@ -1,4 +1,6 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Files;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Managers;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.States.ResultTypes;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.ResultTypes;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.ResultTypes.FailureReasons.CommonReasons;
@@ -10,27 +12,26 @@ public class ShowFileCommand : ICommand
 {
     private readonly IFileWriter _writer;
 
-    private readonly FileSystemCore _fileSystemCore;
-
     private readonly string _fileToShow;
 
-    public ShowFileCommand(IFileWriter writer, FileSystemCore fileSystemCore, string fileToShow)
+    public ShowFileCommand(IFileWriter writer, string fileToShow)
     {
         _writer = writer;
-        _fileSystemCore = fileSystemCore;
         _fileToShow = fileToShow;
     }
 
-    public CommandResult Execute()
+    public CommandResult Execute(FileSystemCore fileSystemCore)
     {
-        FindFileResult fileFindResult = _fileSystemCore.State.FindFile(_fileToShow, _fileSystemCore);
-
-        if (fileFindResult is FindFileResult.UnsupportedOperation)
+        FindFileManagerResult findFileManagerResult = fileSystemCore.State.GetManager(fileSystemCore);
+        if (findFileManagerResult is not FindFileManagerResult.Success foundManager)
             return new CommandResult.Failure(new FileSystemDisconnectedFailure());
-        if (fileFindResult is not FindFileResult.Success foundFile)
+        IFileSystemManager manager = foundManager.FileSystemManager;
+
+        IFile? foundFile = manager.FindFile(_fileToShow);
+        if (foundFile is null)
             return new CommandResult.Failure(new FileNotFoundFailure(_fileToShow));
 
-        _writer.WriteFile(foundFile.File);
+        _writer.WriteFile(foundFile);
         return new CommandResult.Success();
     }
 }

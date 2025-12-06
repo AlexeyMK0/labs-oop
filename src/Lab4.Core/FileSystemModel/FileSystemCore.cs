@@ -1,5 +1,5 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Directories;
-using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.PathResolvers;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Managers;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.States;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel;
@@ -13,29 +13,23 @@ public class FileSystemCore
 
     public IFileSystemState State { get; private set; }
 
-    public IDirectory? WorkingDirectory { get; private set; }
+    public IDirectory? WorkingDirectory => FileSystemManager?.WorkingDirectory;
 
-    public IPathResolver? PathResolver { get; private set; }
-
-    public void Disconnect()
-    {
-        WorkingDirectory = null;
-        PathResolver = null;
-    }
+    public IFileSystemManager? FileSystemManager { get; private set; }
 
     public void UpdateState(IFileSystemState state)
     {
         State = state;
     }
 
-    public void UpdateDirectory(IDirectory directory)
+    public void UpdateManager(IFileSystemManager manager)
     {
-        WorkingDirectory = directory;
+        FileSystemManager = manager;
     }
 
-    public void UpdateResolver(IPathResolver resolver)
+    public void Disconnect()
     {
-        PathResolver = resolver;
+        FileSystemManager = null;
     }
 
     public IDirectory GetDirectory()
