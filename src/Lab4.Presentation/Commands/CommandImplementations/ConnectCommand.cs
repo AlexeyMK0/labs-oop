@@ -1,5 +1,6 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.StateBuilders;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.States.ResultTypes;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.ResultTypes;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.ResultTypes.FailureReasons.Connect;
 
@@ -16,11 +17,16 @@ public class ConnectCommand : ICommand
 
     public CommandResult Execute(FileSystemCore fileSystemCore)
     {
-        if (fileSystemCore.State.Connect(_builder, fileSystemCore) is false)
-        {
-            return new CommandResult.Failure(new AlreadyConnectedFailure(fileSystemCore.GetDirectory().AbsolutePath));
-        }
+        ConnectResult connectResult = fileSystemCore.State.Connect(_builder, fileSystemCore);
 
-        return new CommandResult.Success();
+        return connectResult switch
+        {
+            ConnectResult.Success => new CommandResult.Success(),
+            ConnectResult.UnsupportedOperation => new CommandResult.Failure(
+                new AlreadyConnectedFailure(fileSystemCore.GetDirectory().AbsolutePath)),
+            ConnectResult.Failure failureResult => new CommandResult.Failure(
+                new FailDuringConnection(failureResult.Reason)),
+            _ => throw new InvalidOperationException("unsupported connect operation"),
+        };
     }
 }

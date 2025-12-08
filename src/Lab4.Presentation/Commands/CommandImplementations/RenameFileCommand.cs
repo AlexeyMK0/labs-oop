@@ -1,9 +1,11 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Directories;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Files;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Managers;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.States.ResultTypes;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.ResultTypes;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.ResultTypes.FailureReasons.CommonReasons;
+using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.ResultTypes.FailureReasons.Rename;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.CommandImplementations;
 
@@ -21,7 +23,6 @@ public class RenameFileCommand : ICommand
 
     public CommandResult Execute(FileSystemCore fileSystemCore)
     {
-        // TODO: check for file colision
         FindFileManagerResult findFileManagerResult = fileSystemCore.State.GetManager(fileSystemCore);
         if (findFileManagerResult is not FindFileManagerResult.Success foundManager)
             return new CommandResult.Failure(new FileSystemDisconnectedFailure());
@@ -32,7 +33,16 @@ public class RenameFileCommand : ICommand
         if (foundFile is null)
             return new CommandResult.Failure(new FileNotFoundFailure(_fileToRename));
 
-        // TODO: check if _newName is not path
+        // TODO: Maybe add validation chain
+        if (!manager.IsPureFileName(_newName))
+            return new CommandResult.Failure(new NameIsNotPureFailure(_newName));
+
+        IDirectory parentDirectory = manager.FindParent(foundFile) ??
+            throw new InvalidOperationException($"Couldn't find parent of {foundFile.AbsolutePath}");
+
+        if (manager.ContainsEntity(parentDirectory, _newName))
+            return new CommandResult.Failure(new FileAlreadyExistsFailure(parentDirectory, _newName));
+
         manager.RenameFile(foundFile, _newName);
         return new CommandResult.Success();
     }

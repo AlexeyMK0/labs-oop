@@ -1,0 +1,70 @@
+using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.Builders.Implementations;
+using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.CommandLink;
+using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.CommandLink.FlagLinks;
+using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.CommandLink.PositionalLinks;
+using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.ParseCommandResultEntities;
+using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.ParseCommandResultEntities.FailureReasons;
+using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.TokenModel;
+
+namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.CommandNodes.Nodes.FileNodes;
+
+public class FileShowCommandParserNode : CommandParserNodeBase
+{
+    private static readonly BuildResultToParseCommandParseResultConverter _commandParseResultConverter = new();
+
+    private readonly IPositionalArgumentParserLink<FileShowCommandBuilder> _positionalArgsChain;
+
+    private readonly IFlagParserLink<FileShowCommandBuilder> _flagsChain;
+
+    public FileShowCommandParserNode(
+        string name,
+        IPositionalArgumentParserLink<FileShowCommandBuilder> positionalArgsChain,
+        IFlagParserLink<FileShowCommandBuilder> flagsChain) : base(name)
+    {
+        _positionalArgsChain = positionalArgsChain;
+        _flagsChain = flagsChain;
+    }
+
+    public override ParseCommandResult Eat(IEnumerator<Token> tokens)
+    {
+        var commandBuilder = new FileShowCommandBuilder();
+
+        if (!tokens.MoveNext())
+        {
+            return _commandParseResultConverter.Process(commandBuilder.Build());
+        }
+
+        CommandBuilderProcessingResult result = _positionalArgsChain.Execute(commandBuilder, tokens);
+        bool hasNext = false;
+        switch (result)
+        {
+            case CommandBuilderProcessingResult.Success positionalSuccess:
+                hasNext = positionalSuccess.HasNextToken;
+                break;
+            case CommandBuilderProcessingResult.Failure positionalFailure:
+                return new ParseCommandResult.Failure(
+                    new PositionalArgumentProcessingFailure(positionalFailure.Reason));
+            default:
+                throw new InvalidOperationException("Unexpected CommandBuilderProcessingResult");
+        }
+
+        bool flagFound = true;
+        while (hasNext && flagFound)
+        {
+            FlagProcessingResult flagsResult = _flagsChain.Execute(commandBuilder, tokens);
+            switch (flagsResult)
+            {
+                case FlagProcessingResult.Failure flagFailure:
+                    return new ParseCommandResult.Failure(new FlagArgumentProcessingFailure(flagFailure.Reason));
+                case FlagProcessingResult.Success flagSuccess:
+                    hasNext = flagSuccess.HasNextToken;
+                    break;
+                case FlagProcessingResult.NothingFound:
+                    flagFound = false;
+                    break;
+            }
+        }
+
+        return _commandParseResultConverter.Process(commandBuilder.Build());
+    }
+}

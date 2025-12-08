@@ -4,5 +4,5 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.Builders.Int
 
 public interface IFileWriterRequiredCommandBuilder : ICommandBuilder
 {
-    IFileWriterRequiredCommandBuilder WithFileWriter(IFileWriter fileWriter);
+    IFileWriterRequiredCommandBuilder WithFileWriter(IFromStreamWriter fromStreamWriter);
 }

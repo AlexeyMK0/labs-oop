@@ -7,7 +7,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.Builders.Imp
 public class FileShowCommandBuilder : ICommandBuilder, IFileWriterRequiredCommandBuilder,
     ISourcePathRequiredCommandBuilder
 {
-    private IFileWriter? _fileWriter;
+    private IFromStreamWriter? _fileWriter;
 
     private string? _sourcePath;
 
@@ -33,9 +33,9 @@ public class FileShowCommandBuilder : ICommandBuilder, IFileWriterRequiredComman
         return this;
     }
 
-    public IFileWriterRequiredCommandBuilder WithFileWriter(IFileWriter fileWriter)
+    public IFileWriterRequiredCommandBuilder WithFileWriter(IFromStreamWriter fromStreamWriter)
     {
-        _fileWriter = fileWriter;
+        _fileWriter = fromStreamWriter;
         return this;
     }
 }

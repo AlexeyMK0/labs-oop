@@ -6,8 +6,7 @@ using System.Text;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation;
 
-// TODO: Add common interface FormattingVisitor
-public class HierarchyPrintingFileSystemVisitor : IFileSystemEntryVisitor
+public class HierarchyPrintingFileSystemVisitor : IFileSystemEntryVisitor, IFileSystemEntryFormatter
 {
     private readonly StringBuilder _builder = new();
 
@@ -50,5 +49,18 @@ public class HierarchyPrintingFileSystemVisitor : IFileSystemEntryVisitor
         }
 
         _currentDepth--;
+    }
+
+    public string Format(IFileSystemEntry entry)
+    {
+        Reset();
+        entry.Accept(this);
+        return Value;
+    }
+
+    private void Reset()
+    {
+        _builder.Clear();
+        _currentDepth = 0;
     }
 }

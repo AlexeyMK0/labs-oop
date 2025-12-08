@@ -28,7 +28,6 @@ public class CopyFileCommand : ICommand
 
         IFileSystemManager manager = foundManager.FileSystemManager;
 
-        // TODO: check on file collision
         IFile? foundFile = manager.FindFile(_fileToCopy);
         if (foundFile is null)
             return new CommandResult.Failure(new FileNotFoundFailure(_fileToCopy));
@@ -36,6 +35,9 @@ public class CopyFileCommand : ICommand
         IDirectory? foundDirectory = manager.FindDirectory(_whereToPut);
         if (foundDirectory is null)
             return new CommandResult.Failure(new DirectoryNotFoundFailure(_whereToPut));
+
+        if (manager.ContainsEntity(foundDirectory, foundFile.Name))
+            return new CommandResult.Failure(new FileAlreadyExistsFailure(foundDirectory, foundFile.Name));
 
         manager.CopyFile(foundFile, foundDirectory);
         return new CommandResult.Success();

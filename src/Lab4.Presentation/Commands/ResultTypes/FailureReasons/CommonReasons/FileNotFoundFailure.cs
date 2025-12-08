@@ -11,6 +11,6 @@ public class FileNotFoundFailure : ICommandFailureReason
 
     public override string ToString()
     {
-        return $"File {_filePath} not found";
+        return $"File {_filePath} not found or unavailable";
     }
 }

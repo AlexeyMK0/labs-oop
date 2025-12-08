@@ -10,11 +10,11 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.CommandImple
 
 public class ShowFileCommand : ICommand
 {
-    private readonly IFileWriter _writer;
+    private readonly IFromStreamWriter _writer;
 
     private readonly string _fileToShow;
 
-    public ShowFileCommand(IFileWriter writer, string fileToShow)
+    public ShowFileCommand(IFromStreamWriter writer, string fileToShow)
     {
         _writer = writer;
         _fileToShow = fileToShow;
@@ -31,7 +31,11 @@ public class ShowFileCommand : ICommand
         if (foundFile is null)
             return new CommandResult.Failure(new FileNotFoundFailure(_fileToShow));
 
-        _writer.WriteFile(foundFile);
+        using (Stream fileStream = manager.OpenFileForRead(foundFile))
+        {
+            _writer.WriteFrom(fileStream);
+        }
+
         return new CommandResult.Success();
     }
 }

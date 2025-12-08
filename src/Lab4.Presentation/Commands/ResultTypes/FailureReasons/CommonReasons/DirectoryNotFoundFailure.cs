@@ -11,6 +11,6 @@ public class DirectoryNotFoundFailure : ICommandFailureReason
 
     public override string ToString()
     {
-        return $"Directory {_whereToGo} not found";
+        return $"Directory {_whereToGo} not found or unavailable";
     }
 }

@@ -1,0 +1,3 @@
+namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.ParseCommandResultEntities;
+
+public interface IParseCommandResultFailureReason { }
