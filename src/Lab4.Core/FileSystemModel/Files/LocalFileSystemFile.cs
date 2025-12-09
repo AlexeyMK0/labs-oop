@@ -2,7 +2,6 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Files;
 
 public class LocalFileSystemFile : IFile
 {
-    // TODO: better way of existence validation
     private LocalFileSystemFile(string absolutePathToFile)
     {
         AbsolutePath = absolutePathToFile;

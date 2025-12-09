@@ -1,3 +1,4 @@
+using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.Builders.Factories;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.Builders.Implementations;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.CommandLink.FlagLinks;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.CommandLink.PositionalLinks;
@@ -15,6 +16,6 @@ public class ConnectNodeFactory : INodeFactory
             = new SourceArgumentParseLink<ConnectCommandBuilder>();
         IFlagParserLink<ConnectCommandBuilder> flagLinks
             = new ConnectModeFlagParserLink<ConnectCommandBuilder>(new OnlyLocalFileSystemBuilderSelector(), "-m");
-        return new ConnectParserNode("connect", link, flagLinks);
+        return new ConnectParserNode("connect", link, flagLinks, new LocalByDefaultConnectBuilderFactory());
     }
 }

@@ -1,4 +1,4 @@
-using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.Builders;
+using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.Builders.Factories;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.Builders.Implementations;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.CommandLink;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.CommandLink.FlagLinks;
@@ -11,31 +11,33 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.CommandNo
 
 public class TreeListCommandParserNode : CommandParserNodeBase
 {
-    private static readonly BuildResultToParseCommandParseResultConverter _commandParseResultConverter = new();
+    private static readonly BuildResultToParseCommandParseResultConverter CommandParseResultConverter = new();
 
     private readonly IPositionalArgumentParserLink<TreeListCommandBuilder> _positionalArgsChain;
 
     private readonly IFlagParserLink<TreeListCommandBuilder> _flagsChain;
 
+    private readonly ITreeListCommandBuilderFactory _builderFactory;
+
     public TreeListCommandParserNode(
         string name,
         IPositionalArgumentParserLink<TreeListCommandBuilder> positionalArgsChain,
-        IFlagParserLink<TreeListCommandBuilder> flagsChain) : base(name)
+        IFlagParserLink<TreeListCommandBuilder> flagsChain,
+        ITreeListCommandBuilderFactory builderFactory) : base(name)
     {
         _positionalArgsChain = positionalArgsChain;
         _flagsChain = flagsChain;
+        _builderFactory = builderFactory;
     }
 
     public override ParseCommandResult Eat(IEnumerator<Token> tokens)
     {
-        var commandBuilder = new TreeListCommandBuilder();
+        TreeListCommandBuilder commandBuilder = _builderFactory.Create();
 
         if (!tokens.MoveNext())
         {
-            return _commandParseResultConverter.Process(commandBuilder.Build());
+            return CommandParseResultConverter.Process(commandBuilder.Build());
         }
-
-        commandBuilder.WithTextWriter(Console.Out);
 
         CommandBuilderProcessingResult result = _positionalArgsChain.Execute(commandBuilder, tokens);
         bool hasNext = false;
@@ -47,6 +49,8 @@ public class TreeListCommandParserNode : CommandParserNodeBase
             case CommandBuilderProcessingResult.Failure positionalFailure:
                 return new ParseCommandResult.Failure(
                     new PositionalArgumentProcessingFailure(positionalFailure.Reason));
+            case CommandBuilderProcessingResult.LackOfArguments:
+                return CommandParseResultConverter.Process(commandBuilder.Build());
             default:
                 throw new InvalidOperationException("Unexpected CommandBuilderProcessingResult");
         }
@@ -68,7 +72,6 @@ public class TreeListCommandParserNode : CommandParserNodeBase
             }
         }
 
-        BuildResult buildResult = commandBuilder.Build();
-        return _commandParseResultConverter.Process(commandBuilder.Build());
+        return CommandParseResultConverter.Process(commandBuilder.Build());
     }
 }

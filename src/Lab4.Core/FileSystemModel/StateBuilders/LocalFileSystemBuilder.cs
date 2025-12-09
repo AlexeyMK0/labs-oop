@@ -7,10 +7,16 @@ public class LocalFileSystemBuilder : IFileSystemBuilder
 {
     private string? _path;
 
-    public IFileSystemState Build(FileSystemCore core)
+    public StateBuildResult Build(FileSystemCore core)
     {
         string path = _path ?? throw new NullReferenceException($"{nameof(_path)} is null");
-        return new ConnectedToLocalFileSystemState(new LocalFileSystemManager(path), core);
+        var fileSystemManager = new LocalFileSystemManager();
+        if (!fileSystemManager.TryConnectTo(path))
+        {
+            return new StateBuildResult.Failure("Couldn't connect by path: " + path);
+        }
+
+        return new StateBuildResult.Success(new ConnectedToLocalFileSystemState(fileSystemManager, core));
     }
 
     public IFileSystemBuilder WithPath(string path)

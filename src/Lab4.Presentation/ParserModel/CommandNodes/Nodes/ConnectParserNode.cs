@@ -1,3 +1,4 @@
+using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.Builders.Factories;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.Builders.Implementations;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.CommandLink;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.CommandLink.FlagLinks;
@@ -10,29 +11,33 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.CommandNo
 
 public class ConnectParserNode : CommandParserNodeBase
 {
-    private static readonly BuildResultToParseCommandParseResultConverter _commandParseResultConverter = new();
+    private static readonly BuildResultToParseCommandParseResultConverter CommandParseResultConverter = new();
 
     private readonly IPositionalArgumentParserLink<ConnectCommandBuilder> _positionalArgsChain;
 
     private readonly IFlagParserLink<ConnectCommandBuilder> _flagsChain;
 
+    private readonly IConnectCommandBuilderFactory _builderFactory;
+
     public ConnectParserNode(
         string name,
         IPositionalArgumentParserLink<ConnectCommandBuilder> positionalArgsChain,
-        IFlagParserLink<ConnectCommandBuilder> flagsChain)
+        IFlagParserLink<ConnectCommandBuilder> flagsChain,
+        IConnectCommandBuilderFactory builderFactory)
         : base(name)
     {
         _positionalArgsChain = positionalArgsChain;
         _flagsChain = flagsChain;
+        _builderFactory = builderFactory;
     }
 
     public override ParseCommandResult Eat(IEnumerator<Token> tokens)
     {
-        var commandBuilder = new ConnectCommandBuilder();
+        ConnectCommandBuilder commandBuilder = _builderFactory.Create();
 
         if (!tokens.MoveNext())
         {
-            return _commandParseResultConverter.Process(commandBuilder.Build());
+            return CommandParseResultConverter.Process(commandBuilder.Build());
         }
 
         CommandBuilderProcessingResult result = _positionalArgsChain.Execute(commandBuilder, tokens);
@@ -46,6 +51,8 @@ public class ConnectParserNode : CommandParserNodeBase
             case CommandBuilderProcessingResult.Failure positionalFailure:
                 return new ParseCommandResult.Failure(
                     new PositionalArgumentProcessingFailure(positionalFailure.Reason));
+            case CommandBuilderProcessingResult.LackOfArguments:
+                return CommandParseResultConverter.Process(commandBuilder.Build());
             default:
                 throw new InvalidOperationException("Unexpected CommandBuilderProcessingResult");
         }
@@ -69,6 +76,6 @@ public class ConnectParserNode : CommandParserNodeBase
             }
         }
 
-        return _commandParseResultConverter.Process(commandBuilder.Build());
+        return CommandParseResultConverter.Process(commandBuilder.Build());
     }
 }

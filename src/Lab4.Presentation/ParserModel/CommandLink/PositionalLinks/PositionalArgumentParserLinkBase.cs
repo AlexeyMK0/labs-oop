@@ -32,10 +32,7 @@ public abstract class PositionalArgumentParserLinkBase<T> : IPositionalArgumentP
             return new CommandBuilderProcessingResult.Success(hasNext);
 
         if (!hasNext)
-        {
-            return new CommandBuilderProcessingResult.Failure(
-                "Too little arguments number");
-        }
+            return new CommandBuilderProcessingResult.LackOfArguments<T>(_next);
 
         return _next.Execute(commandBuilder, tokenEnumerator);
     }

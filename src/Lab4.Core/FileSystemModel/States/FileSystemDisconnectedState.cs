@@ -14,10 +14,19 @@ public class FileSystemDisconnectedState : IFileSystemState
         return new FindFileManagerResult.UnsupportedOperation();
     }
 
-    public bool Connect(IFileSystemBuilder builder, FileSystemCore core)
+    public ConnectResult Connect(IFileSystemBuilder builder, FileSystemCore core)
     {
-        core.UpdateState(builder.Build(core));
-        return true;
+        StateBuildResult result = builder.Build(core);
+        switch (result)
+        {
+            case StateBuildResult.Success success:
+                core.UpdateState(success.State);
+                return new ConnectResult.Success();
+            case StateBuildResult.Failure failure:
+                return new ConnectResult.Failure(failure.Reason);
+            default:
+                throw new InvalidOperationException();
+        }
     }
 
     public bool Disconnect(FileSystemCore core)

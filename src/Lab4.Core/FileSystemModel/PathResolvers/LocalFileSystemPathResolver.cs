@@ -15,11 +15,17 @@ public class LocalFileSystemPathResolver : IPathResolver
         return IsRooted(path) ? path : Path.Combine(whereToPut.AbsolutePath, path);
     }
 
+    public string NormalizePath(string path, IDirectory whereToPut)
+    {
+        return Path.GetFullPath(AssurePathIsAbsolute(path, whereToPut));
+    }
+
     public string PathToRenamedFile(string fileName, IFile whereToPut)
     {
         string parentName = Path.GetDirectoryName(whereToPut.AbsolutePath)
                             ?? Path.GetPathRoot(whereToPut.AbsolutePath)
-                            ?? throw new InvalidOperationException($"couldn't get parent name of {whereToPut.AbsolutePath}");
+                            ?? throw new InvalidOperationException(
+                                $"couldn't get parent name of {whereToPut.AbsolutePath}");
         return Path.Combine(parentName, fileName);
     }
 }

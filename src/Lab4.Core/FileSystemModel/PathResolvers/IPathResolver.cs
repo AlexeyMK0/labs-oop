@@ -9,5 +9,7 @@ public interface IPathResolver
 
     string AssurePathIsAbsolute(string path, IDirectory whereToPut);
 
+    string NormalizePath(string path, IDirectory whereToPut);
+
     string PathToRenamedFile(string fileName, IFile whereToPut);
 }

@@ -7,7 +7,7 @@ public interface IFileSystemState
 {
     FindFileManagerResult GetManager(FileSystemCore core);
 
-    bool Connect(IFileSystemBuilder builder, FileSystemCore core);
+    ConnectResult Connect(IFileSystemBuilder builder, FileSystemCore core);
 
     bool Disconnect(FileSystemCore core);
 }

@@ -24,7 +24,6 @@ public class TreeCommandParserNode : ICommandParserNode
 
     public ParseCommandResult Eat(IEnumerator<Token> tokens)
     {
-        Console.WriteLine("Now in FileCommandParserNode");
         if (!tokens.MoveNext())
             return new ParseCommandResult.Failure(new UnexpectedCommandEnd());
 

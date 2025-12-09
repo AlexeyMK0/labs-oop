@@ -7,9 +7,23 @@ public interface IFileSystemManager
 {
     IDirectory WorkingDirectory { get; }
 
+    IDirectory ConnectionDirectory { get; }
+
+    bool IsConnected { get; }
+
+    bool TryConnectTo(string absolutePathToWorkingDirectory);
+
+    bool IsPureFileName(string name);
+
+    bool ContainsEntity(IDirectory directory, string relativePath);
+
     IFile? FindFile(string path);
 
     IDirectory? FindDirectory(string path);
+
+    IDirectory? FindParent(IFileSystemEntry entry);
+
+    Stream OpenFileForRead(IFile fileToOpen);
 
     void ChangeDirectory(IDirectory newDirectory);
 

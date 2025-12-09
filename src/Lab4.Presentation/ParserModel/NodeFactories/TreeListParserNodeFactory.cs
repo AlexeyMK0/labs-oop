@@ -1,3 +1,4 @@
+using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.Builders.Factories;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.Builders.Implementations;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.CommandLink.FlagLinks;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.CommandLink.PositionalLinks;
@@ -15,6 +16,10 @@ public class TreeListParserNodeFactory : INodeFactory
         IFlagParserLink<TreeListCommandBuilder> flags
             = new DepthParserLink<TreeListCommandBuilder>("-d");
 
-        return new TreeListCommandParserNode("list", positionals, flags);
+        return new TreeListCommandParserNode(
+            "list",
+            positionals,
+            flags,
+            new ConsoleByDefaultTreeListCommandBuilderFactory());
     }
 }

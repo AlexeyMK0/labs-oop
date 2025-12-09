@@ -11,9 +11,9 @@ public class ConnectedToLocalFileSystemState : IFileSystemState
         core.UpdateManager(manager);
     }
 
-    public bool Connect(IFileSystemBuilder builder, FileSystemCore core)
+    public ConnectResult Connect(IFileSystemBuilder builder, FileSystemCore core)
     {
-        return false;
+        return new ConnectResult.UnsupportedOperation();
     }
 
     public bool Disconnect(FileSystemCore core)

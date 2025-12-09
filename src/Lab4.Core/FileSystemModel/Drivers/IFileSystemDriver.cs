@@ -6,6 +6,10 @@ public interface IFileSystemDriver
 
     bool DirectoryExists(string path);
 
+    bool Exists(string path);
+
+    bool IsReachableFromDirectory(string absolutePathToEntity, string absolutePathToDirectory);
+
     void MoveFile(string moveTarget, string movedFilePath);
 
     void CopyFile(string filePath, string copiedFilePath);
@@ -13,4 +17,6 @@ public interface IFileSystemDriver
     void DeleteFile(string deleteTarget);
 
     void RenameFile(string renameTarget, string newAbsoluteFileName);
+
+    string? FindParent(string path);
 }

@@ -10,7 +10,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.CommandNo
 
 public class FileShowCommandParserNode : CommandParserNodeBase
 {
-    private static readonly BuildResultToParseCommandParseResultConverter _commandParseResultConverter = new();
+    private static readonly BuildResultToParseCommandParseResultConverter CommandParseResultConverter = new();
 
     private readonly IPositionalArgumentParserLink<FileShowCommandBuilder> _positionalArgsChain;
 
@@ -31,7 +31,7 @@ public class FileShowCommandParserNode : CommandParserNodeBase
 
         if (!tokens.MoveNext())
         {
-            return _commandParseResultConverter.Process(commandBuilder.Build());
+            return CommandParseResultConverter.Process(commandBuilder.Build());
         }
 
         CommandBuilderProcessingResult result = _positionalArgsChain.Execute(commandBuilder, tokens);
@@ -44,6 +44,8 @@ public class FileShowCommandParserNode : CommandParserNodeBase
             case CommandBuilderProcessingResult.Failure positionalFailure:
                 return new ParseCommandResult.Failure(
                     new PositionalArgumentProcessingFailure(positionalFailure.Reason));
+            case CommandBuilderProcessingResult.LackOfArguments:
+                return CommandParseResultConverter.Process(commandBuilder.Build());
             default:
                 throw new InvalidOperationException("Unexpected CommandBuilderProcessingResult");
         }
@@ -65,6 +67,6 @@ public class FileShowCommandParserNode : CommandParserNodeBase
             }
         }
 
-        return _commandParseResultConverter.Process(commandBuilder.Build());
+        return CommandParseResultConverter.Process(commandBuilder.Build());
     }
 }

@@ -9,7 +9,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.CommandNo
 
 public class FileMoveCommandParserNode : CommandParserNodeBase
 {
-    private static readonly BuildResultToParseCommandParseResultConverter _commandParseResultConverter = new();
+    private static readonly BuildResultToParseCommandParseResultConverter CommandParseResultConverter = new();
 
     private readonly IPositionalArgumentParserLink<FileMoveCommandBuilder> _positionalArgsChain;
 
@@ -26,15 +26,19 @@ public class FileMoveCommandParserNode : CommandParserNodeBase
 
         if (!tokens.MoveNext())
         {
-            return _commandParseResultConverter.Process(commandBuilder.Build());
+            return CommandParseResultConverter.Process(commandBuilder.Build());
         }
 
-        CommandBuilderProcessingResult result = _positionalArgsChain.Execute(commandBuilder, tokens);
-        if (result is CommandBuilderProcessingResult.Failure failure)
+        CommandBuilderProcessingResult positionalResult = _positionalArgsChain.Execute(commandBuilder, tokens);
+        return positionalResult switch
         {
-            return new ParseCommandResult.Failure(new PositionalArgumentProcessingFailure(failure.Reason));
-        }
-
-        return _commandParseResultConverter.Process(commandBuilder.Build());
+            CommandBuilderProcessingResult.Success
+                or CommandBuilderProcessingResult.LackOfArguments =>
+                CommandParseResultConverter.Process(commandBuilder.Build()),
+            CommandBuilderProcessingResult.Failure positionalFailure =>
+                new ParseCommandResult.Failure(
+                    new PositionalArgumentProcessingFailure(positionalFailure.Reason)),
+            _ => throw new InvalidOperationException("Unknown positional result type"),
+        };
     }
 }
