@@ -50,6 +50,20 @@ public class LinksTest
         "русские буковки дым ъыъ эюя ъъъбютимсчябю/йъцзущкгеопываы/юбььььжжжэ",
     ];
 
+    private static readonly string[] InvalidCommands =
+    [
+        "i_am_invalid",
+        "tree invalidus",
+        "file wrong_command",
+    ];
+
+    private static readonly string[] CommandWithUnexpectedEnd =
+    [
+        "tree",
+        "file",
+        "      ",
+    ];
+
     [Fact]
     public void DefaultParser_CorrectCommandsPassedToParser_Success()
     {
@@ -104,6 +118,32 @@ public class LinksTest
         foreach (string command in CommandsWithWrongTypesOfArguments)
         {
             Assert.IsType<ParseCommandResult.Failure>(parser.ParseCommand(command));
+        }
+    }
+
+    [Fact]
+    public void DefaultParser_InvalidCommand_Failure()
+    {
+        Parser parser = new DefaultParserFactory().Create();
+
+        foreach (string command in InvalidCommands)
+        {
+            ParseCommandResult.Failure
+                failure = Assert.IsType<ParseCommandResult.Failure>(parser.ParseCommand(command));
+            Assert.IsType<InvalidCommand>(failure.Reason);
+        }
+    }
+
+    [Fact]
+    public void DefaultParser_UnexpectedEndCommand_Failure()
+    {
+        Parser parser = new DefaultParserFactory().Create();
+
+        foreach (string command in CommandWithUnexpectedEnd)
+        {
+            ParseCommandResult.Failure
+                failure = Assert.IsType<ParseCommandResult.Failure>(parser.ParseCommand(command));
+            Assert.IsType<UnexpectedCommandEnd>(failure.Reason);
         }
     }
 }
