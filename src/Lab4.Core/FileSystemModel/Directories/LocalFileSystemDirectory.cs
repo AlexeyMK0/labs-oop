@@ -33,5 +33,5 @@ public class LocalFileSystemDirectory : IDirectory
             .Select((path, ind) => (IFileSystemEntry)LocalFileSystemFile.FromAbsolutePath(path))
             .Union(
                 Directory.EnumerateDirectories(AbsolutePath)
-                    .Select((path, ind) => LocalFileSystemDirectory.FromAbsolutePath(path)));
+                    .Select((path, ind) => FromAbsolutePath(path)));
 }
