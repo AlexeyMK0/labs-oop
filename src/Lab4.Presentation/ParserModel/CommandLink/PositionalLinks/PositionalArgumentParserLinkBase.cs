@@ -7,7 +7,7 @@ public abstract class PositionalArgumentParserLinkBase<T> : IPositionalArgumentP
 {
     private IPositionalArgumentParserLink<T>? _next;
 
-    public abstract CommandBuilderProcessingResult Execute(T commandBuilder, IEnumerator<Token> tokenEnumerator);
+    public abstract PositionalArgumentsProcessingResult Execute(T commandBuilder, IEnumerator<Token> tokenEnumerator);
 
     public IPositionalArgumentParserLink<T> AddNext(IPositionalArgumentParserLink<T> link)
     {
@@ -23,16 +23,16 @@ public abstract class PositionalArgumentParserLinkBase<T> : IPositionalArgumentP
         return this;
     }
 
-    protected CommandBuilderProcessingResult CallNext(
+    protected PositionalArgumentsProcessingResult CallNext(
         T commandBuilder,
         IEnumerator<Token> tokenEnumerator)
     {
         bool hasNext = tokenEnumerator.MoveNext();
         if (_next is null)
-            return new CommandBuilderProcessingResult.Success(hasNext);
+            return new PositionalArgumentsProcessingResult.Success(hasNext);
 
         if (!hasNext)
-            return new CommandBuilderProcessingResult.LackOfArguments<T>(_next);
+            return new PositionalArgumentsProcessingResult.LackOfArguments<T>(_next);
 
         return _next.Execute(commandBuilder, tokenEnumerator);
     }

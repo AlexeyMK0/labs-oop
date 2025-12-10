@@ -5,7 +5,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.CommandLi
 
 public interface IPositionalArgumentParserLink<T> where T : ICommandBuilder
 {
-    CommandBuilderProcessingResult Execute(T commandBuilder, IEnumerator<Token> tokenEnumerator);
+    PositionalArgumentsProcessingResult Execute(T commandBuilder, IEnumerator<Token> tokenEnumerator);
 
     IPositionalArgumentParserLink<T> AddNext(IPositionalArgumentParserLink<T> link);
 }

@@ -6,7 +6,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.CommandLi
 public class SourceArgumentParseLink<T> : PositionalArgumentParserLinkBase<T>
     where T : ISourcePathRequiredCommandBuilder
 {
-    public override CommandBuilderProcessingResult Execute(T commandBuilder, IEnumerator<Token> tokenEnumerator)
+    public override PositionalArgumentsProcessingResult Execute(T commandBuilder, IEnumerator<Token> tokenEnumerator)
     {
         commandBuilder.WithSource(tokenEnumerator.Current.Value);
         return CallNext(commandBuilder, tokenEnumerator);

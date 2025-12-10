@@ -6,7 +6,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.CommandLi
 public class NewNameArgumentParserLink<TBuilder> : PositionalArgumentParserLinkBase<TBuilder>
     where TBuilder : INewNameRequiredCommandBuilder
 {
-    public override CommandBuilderProcessingResult Execute(TBuilder commandBuilder, IEnumerator<Token> tokenEnumerator)
+    public override PositionalArgumentsProcessingResult Execute(TBuilder commandBuilder, IEnumerator<Token> tokenEnumerator)
     {
         commandBuilder.WithNewName(tokenEnumerator.Current.Value);
         return CallNext(commandBuilder, tokenEnumerator);

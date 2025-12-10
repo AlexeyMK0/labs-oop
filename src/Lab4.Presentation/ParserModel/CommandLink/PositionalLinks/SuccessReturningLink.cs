@@ -6,9 +6,9 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.CommandLi
 public sealed class SuccessReturningLink<T> : IPositionalArgumentParserLink<T>
     where T : ICommandBuilder
 {
-    public CommandBuilderProcessingResult Execute(T commandBuilder, IEnumerator<Token> tokenEnumerator)
+    public PositionalArgumentsProcessingResult Execute(T commandBuilder, IEnumerator<Token> tokenEnumerator)
     {
-        return new CommandBuilderProcessingResult.Success(true);
+        return new PositionalArgumentsProcessingResult.Success(true);
     }
 
     public IPositionalArgumentParserLink<T> AddNext(IPositionalArgumentParserLink<T> link)

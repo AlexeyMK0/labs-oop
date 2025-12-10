@@ -29,13 +29,13 @@ public class FileMoveCommandParserNode : CommandParserNodeBase
             return CommandParseResultConverter.Process(commandBuilder.Build());
         }
 
-        CommandBuilderProcessingResult positionalResult = _positionalArgsChain.Execute(commandBuilder, tokens);
+        PositionalArgumentsProcessingResult positionalResult = _positionalArgsChain.Execute(commandBuilder, tokens);
         return positionalResult switch
         {
-            CommandBuilderProcessingResult.Success
-                or CommandBuilderProcessingResult.LackOfArguments =>
+            PositionalArgumentsProcessingResult.Success
+                or PositionalArgumentsProcessingResult.LackOfArguments =>
                 CommandParseResultConverter.Process(commandBuilder.Build()),
-            CommandBuilderProcessingResult.Failure positionalFailure =>
+            PositionalArgumentsProcessingResult.Failure positionalFailure =>
                 new ParseCommandResult.Failure(
                     new PositionalArgumentProcessingFailure(positionalFailure.Reason)),
             _ => throw new InvalidOperationException("Unknown positional result type"),

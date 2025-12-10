@@ -34,17 +34,17 @@ public class FileShowCommandParserNode : CommandParserNodeBase
             return CommandParseResultConverter.Process(commandBuilder.Build());
         }
 
-        CommandBuilderProcessingResult result = _positionalArgsChain.Execute(commandBuilder, tokens);
+        PositionalArgumentsProcessingResult result = _positionalArgsChain.Execute(commandBuilder, tokens);
         bool hasNext = false;
         switch (result)
         {
-            case CommandBuilderProcessingResult.Success positionalSuccess:
+            case PositionalArgumentsProcessingResult.Success positionalSuccess:
                 hasNext = positionalSuccess.HasNextToken;
                 break;
-            case CommandBuilderProcessingResult.Failure positionalFailure:
+            case PositionalArgumentsProcessingResult.Failure positionalFailure:
                 return new ParseCommandResult.Failure(
                     new PositionalArgumentProcessingFailure(positionalFailure.Reason));
-            case CommandBuilderProcessingResult.LackOfArguments:
+            case PositionalArgumentsProcessingResult.LackOfArguments:
                 return CommandParseResultConverter.Process(commandBuilder.Build());
             default:
                 throw new InvalidOperationException("Unexpected CommandBuilderProcessingResult");

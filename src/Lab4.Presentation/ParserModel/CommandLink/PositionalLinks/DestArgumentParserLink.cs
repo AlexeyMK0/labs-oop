@@ -6,7 +6,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.CommandLi
 public class DestArgumentParserLink<T> : PositionalArgumentParserLinkBase<T>
     where T : IDestPathRequiredCommandBuilder
 {
-    public override CommandBuilderProcessingResult Execute(T commandBuilder, IEnumerator<Token> tokenEnumerator)
+    public override PositionalArgumentsProcessingResult Execute(T commandBuilder, IEnumerator<Token> tokenEnumerator)
     {
         commandBuilder.WithDest(tokenEnumerator.Current.Value);
         return CallNext(commandBuilder, tokenEnumerator);
