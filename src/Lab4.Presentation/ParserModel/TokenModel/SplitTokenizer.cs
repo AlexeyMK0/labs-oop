@@ -6,7 +6,7 @@ public class SplitTokenizer : ITokenizer
 
     public SplitTokenizer(string delimiter = " ")
     {
-        ArgumentOutOfRangeException.ThrowIfNullOrEmpty(delimiter, nameof(delimiter));
+        ArgumentException.ThrowIfNullOrEmpty(delimiter, nameof(delimiter));
         _delimiter = delimiter;
     }
 
