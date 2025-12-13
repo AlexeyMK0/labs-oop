@@ -1,6 +1,6 @@
-using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.Builders.Implementations;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.Builders.Implementations;
 
-namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.Builders.Factories;
+namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.Builders.Factories;
 
 public class ConsoleByDefaultTreeListCommandBuilderFactory : ITreeListCommandBuilderFactory
 {

@@ -1,4 +1,4 @@
-namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.ResultTypes.FailureReasons.TreeList;
+namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ResultTypes.FailureReasons.TreeList;
 
 public class WorkingDirectoryNotFoundFailure : ICommandFailureReason
 {

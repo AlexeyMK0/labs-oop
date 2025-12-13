@@ -1,4 +1,4 @@
-namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.Builders;
+namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.Builders;
 
 public abstract record BuildResult
 {

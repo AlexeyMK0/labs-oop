@@ -1,10 +1,10 @@
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ResultTypes;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ResultTypes.FailureReasons.Connect;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.StateBuilders;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.States.ResultTypes;
-using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.ResultTypes;
-using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.ResultTypes.FailureReasons.Connect;
 
-namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.CommandImplementations;
+namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.CommandImplementations;
 
 public class ConnectCommand : ICommand
 {

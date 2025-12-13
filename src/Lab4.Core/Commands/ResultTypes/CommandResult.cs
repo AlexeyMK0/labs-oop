@@ -1,6 +1,6 @@
-using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.ResultTypes.FailureReasons;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ResultTypes.FailureReasons;
 
-namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.ResultTypes;
+namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ResultTypes;
 
 public abstract record CommandResult
 {

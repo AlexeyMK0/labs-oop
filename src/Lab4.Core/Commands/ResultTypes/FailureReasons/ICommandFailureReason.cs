@@ -1,3 +1,3 @@
-namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.ResultTypes.FailureReasons;
+namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ResultTypes.FailureReasons;
 
 public interface ICommandFailureReason { }

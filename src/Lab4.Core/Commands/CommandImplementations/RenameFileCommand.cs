@@ -1,13 +1,13 @@
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ResultTypes;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ResultTypes.FailureReasons.CommonReasons;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ResultTypes.FailureReasons.Rename;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Directories;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Files;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Managers;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.States.ResultTypes;
-using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.ResultTypes;
-using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.ResultTypes.FailureReasons.CommonReasons;
-using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.ResultTypes.FailureReasons.Rename;
 
-namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.CommandImplementations;
+namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.CommandImplementations;
 
 public class RenameFileCommand : ICommand
 {

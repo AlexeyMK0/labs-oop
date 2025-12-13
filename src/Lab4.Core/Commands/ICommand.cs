@@ -1,7 +1,7 @@
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ResultTypes;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel;
-using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.ResultTypes;
 
-namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands;
+namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands;
 
 public interface ICommand
 {

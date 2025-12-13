@@ -1,6 +1,6 @@
-using Itmo.ObjectOrientedProgramming.Lab4.Presentation.FileWriters;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.FileWriters;
 
-namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.Builders.Interfaces;
+namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.Builders.Interfaces;
 
 public interface IFileWriterRequiredCommandBuilder : ICommandBuilder
 {

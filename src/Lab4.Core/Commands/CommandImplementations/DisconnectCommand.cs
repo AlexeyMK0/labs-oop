@@ -1,8 +1,8 @@
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ResultTypes;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ResultTypes.FailureReasons.Disconnect;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel;
-using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.ResultTypes;
-using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.ResultTypes.FailureReasons.Disconnect;
 
-namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.CommandImplementations;
+namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.CommandImplementations;
 
 public class DisconnectCommand : ICommand
 {

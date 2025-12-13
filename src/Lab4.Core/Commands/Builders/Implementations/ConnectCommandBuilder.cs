@@ -1,8 +1,8 @@
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.Builders.Interfaces;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.CommandImplementations;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.StateBuilders;
-using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.Builders.Interfaces;
-using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.CommandImplementations;
 
-namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.Builders.Implementations;
+namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.Builders.Implementations;
 
 public class ConnectCommandBuilder : ISourcePathRequiredCommandBuilder, IFileSystemBuilderRequiredBuilder
 {
