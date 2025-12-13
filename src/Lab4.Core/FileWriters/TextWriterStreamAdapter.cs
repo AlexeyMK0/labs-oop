@@ -1,4 +1,4 @@
-namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.FileWriters;
+namespace Itmo.ObjectOrientedProgramming.Lab4.Core.FileWriters;
 
 public class TextWriterStreamAdapter : IFromStreamWriter
 {

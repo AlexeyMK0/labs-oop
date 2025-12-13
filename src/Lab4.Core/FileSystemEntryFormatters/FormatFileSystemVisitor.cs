@@ -3,7 +3,7 @@ using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Directories;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Files;
 using System.Text;
 
-namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.FileSystemEntryFormatters;
+namespace Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemEntryFormatters;
 
 public class FormatFileSystemVisitor : IFileSystemEntryVisitor, IFileSystemEntryFormatter
 {

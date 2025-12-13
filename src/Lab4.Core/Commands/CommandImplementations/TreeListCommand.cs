@@ -1,10 +1,10 @@
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ResultTypes;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ResultTypes.FailureReasons.TreeList;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemEntryFormatters;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Directories;
-using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.ResultTypes;
-using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.ResultTypes.FailureReasons.TreeList;
-using Itmo.ObjectOrientedProgramming.Lab4.Presentation.FileSystemEntryFormatters;
 
-namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.CommandImplementations;
+namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.CommandImplementations;
 
 public class TreeListCommand : ICommand
 {

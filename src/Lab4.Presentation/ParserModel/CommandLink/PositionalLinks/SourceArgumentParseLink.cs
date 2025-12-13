@@ -1,4 +1,4 @@
-using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.Builders.Interfaces;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.Builders.Interfaces;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.TokenModel;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.CommandLink.PositionalLinks;

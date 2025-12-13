@@ -1,4 +1,4 @@
-using Itmo.ObjectOrientedProgramming.Lab4.Presentation.FileWriters;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.FileWriters;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.Selectors;
 
