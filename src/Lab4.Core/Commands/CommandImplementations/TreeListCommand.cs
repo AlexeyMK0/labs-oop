@@ -24,14 +24,14 @@ public class TreeListCommand : ICommand
         _icons = formatFileSystemIcons;
     }
 
-    public CommandResult Execute(FileSystemCore fileSystemCore)
+    public CommandResult Execute(ApplicationContext applicationContext)
     {
-        if (fileSystemCore.WorkingDirectory is null)
+        if (applicationContext.WorkingDirectory is null)
         {
             return new CommandResult.Failure(new WorkingDirectoryNotFoundFailure());
         }
 
-        IDirectory directory = fileSystemCore.WorkingDirectory;
+        IDirectory directory = applicationContext.WorkingDirectory;
         var visitor = new FormatFileSystemVisitor(_icons, _maxDepth);
 
         directory.Accept(visitor);

@@ -4,9 +4,9 @@ using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.States;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel;
 
-public class FileSystemCore
+public class ApplicationContext
 {
-    public FileSystemCore(IFileSystemState state)
+    public ApplicationContext(IFileSystemState state)
     {
         State = state;
     }

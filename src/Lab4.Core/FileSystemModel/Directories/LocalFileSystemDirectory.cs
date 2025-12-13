@@ -15,11 +15,6 @@ public class LocalFileSystemDirectory : IDirectory
 
     public static LocalFileSystemDirectory FromAbsolutePath(string absolutePath)
     {
-        if (!Path.IsPathRooted(absolutePath))
-        {
-            throw new ArgumentException($"{nameof(absolutePath)} must be rooted");
-        }
-
         return new LocalFileSystemDirectory(absolutePath);
     }
 

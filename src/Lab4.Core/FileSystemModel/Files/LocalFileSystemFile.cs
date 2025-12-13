@@ -9,11 +9,6 @@ public class LocalFileSystemFile : IFile
 
     public static LocalFileSystemFile FromAbsolutePath(string absolutePath)
     {
-        if (!Path.IsPathRooted(absolutePath))
-        {
-            throw new ArgumentException("Absolute path must be rooted", nameof(absolutePath));
-        }
-
         return new LocalFileSystemFile(absolutePath);
     }
 

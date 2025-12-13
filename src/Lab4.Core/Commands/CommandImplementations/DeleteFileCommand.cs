@@ -16,9 +16,9 @@ public class DeleteFileCommand : ICommand
         _fileToDelete = fileToDelete;
     }
 
-    public CommandResult Execute(FileSystemCore fileSystemCore)
+    public CommandResult Execute(ApplicationContext applicationContext)
     {
-        FindFileManagerResult findFileManagerResult = fileSystemCore.State.GetManager(fileSystemCore);
+        FindFileManagerResult findFileManagerResult = applicationContext.State.GetManager(applicationContext);
         if (findFileManagerResult is not FindFileManagerResult.Success foundManager)
             return new CommandResult.Failure(new FileSystemDisconnectedFailure());
         IFileSystemManager manager = foundManager.FileSystemManager;

@@ -15,15 +15,15 @@ public class ConnectCommand : ICommand
         _builder = builder.WithPath(connectionAddress);
     }
 
-    public CommandResult Execute(FileSystemCore fileSystemCore)
+    public CommandResult Execute(ApplicationContext applicationContext)
     {
-        ConnectResult connectResult = fileSystemCore.State.Connect(_builder, fileSystemCore);
+        ConnectResult connectResult = applicationContext.State.Connect(_builder, applicationContext);
 
         return connectResult switch
         {
             ConnectResult.Success => new CommandResult.Success(),
             ConnectResult.UnsupportedOperation => new CommandResult.Failure(
-                new AlreadyConnectedFailure(fileSystemCore.GetDirectory().AbsolutePath)),
+                new AlreadyConnectedFailure(applicationContext.GetDirectory().AbsolutePath)),
             ConnectResult.Failure failureResult => new CommandResult.Failure(
                 new FailDuringConnection(failureResult.Reason)),
             _ => throw new InvalidOperationException("unsupported connect operation"),

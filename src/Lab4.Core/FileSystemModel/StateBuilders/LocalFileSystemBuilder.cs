@@ -7,7 +7,7 @@ public class LocalFileSystemBuilder : IFileSystemBuilder
 {
     private string? _path;
 
-    public StateBuildResult Build(FileSystemCore core)
+    public StateBuildResult Build(ApplicationContext core)
     {
         string path = _path ?? throw new ArgumentException($"{nameof(_path)} is null");
         var fileSystemManager = new LocalFileSystemManager();

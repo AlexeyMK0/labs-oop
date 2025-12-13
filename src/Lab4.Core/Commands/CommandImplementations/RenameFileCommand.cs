@@ -21,9 +21,9 @@ public class RenameFileCommand : ICommand
         _newName = newName;
     }
 
-    public CommandResult Execute(FileSystemCore fileSystemCore)
+    public CommandResult Execute(ApplicationContext applicationContext)
     {
-        FindFileManagerResult findFileManagerResult = fileSystemCore.State.GetManager(fileSystemCore);
+        FindFileManagerResult findFileManagerResult = applicationContext.State.GetManager(applicationContext);
         if (findFileManagerResult is not FindFileManagerResult.Success foundManager)
             return new CommandResult.Failure(new FileSystemDisconnectedFailure());
 

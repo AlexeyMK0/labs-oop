@@ -14,7 +14,7 @@ public class Program
 {
     public static void Main(string[] args)
     {
-        var core = new FileSystemCore(new FileSystemDisconnectedState());
+        var core = new ApplicationContext(new FileSystemDisconnectedState());
         ICommandParserNode availableCommands =
             new FileNodeFactory().Create()
                 .AddNext(new ConnectNodeFactory().Create())
@@ -32,7 +32,7 @@ public class Program
         }
     }
 
-    private static bool ProcessCommand(string line, Parser parser, FileSystemCore core)
+    private static bool ProcessCommand(string line, Parser parser, ApplicationContext core)
     {
         if (line.Trim() == "exit")
             return true;
@@ -42,7 +42,7 @@ public class Program
         return false;
     }
 
-    private static void ProcessCommandParseResult(ParseCommandResult parseCommandResult, FileSystemCore core)
+    private static void ProcessCommandParseResult(ParseCommandResult parseCommandResult, ApplicationContext core)
     {
         switch (parseCommandResult)
         {
@@ -55,7 +55,7 @@ public class Program
         }
     }
 
-    private static void ExecuteCommand(ICommand command, FileSystemCore core)
+    private static void ExecuteCommand(ICommand command, ApplicationContext core)
     {
         CommandResult result = command.Execute(core);
         switch (result)

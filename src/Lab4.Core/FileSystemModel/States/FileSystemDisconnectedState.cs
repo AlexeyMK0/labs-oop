@@ -5,12 +5,12 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.States;
 
 public class FileSystemDisconnectedState : IFileSystemState
 {
-    public FindFileManagerResult GetManager(FileSystemCore core)
+    public FindFileManagerResult GetManager(ApplicationContext core)
     {
         return new FindFileManagerResult.UnsupportedOperation();
     }
 
-    public ConnectResult Connect(IFileSystemBuilder builder, FileSystemCore core)
+    public ConnectResult Connect(IFileSystemBuilder builder, ApplicationContext core)
     {
         StateBuildResult result = builder.Build(core);
         switch (result)
@@ -25,7 +25,7 @@ public class FileSystemDisconnectedState : IFileSystemState
         }
     }
 
-    public bool Disconnect(FileSystemCore core)
+    public bool Disconnect(ApplicationContext core)
     {
         return false;
     }

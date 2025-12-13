@@ -6,9 +6,9 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.CommandImplementatio
 
 public class DisconnectCommand : ICommand
 {
-    public CommandResult Execute(FileSystemCore fileSystemCore)
+    public CommandResult Execute(ApplicationContext applicationContext)
     {
-        if (!fileSystemCore.State.Disconnect(fileSystemCore))
+        if (!applicationContext.State.Disconnect(applicationContext))
         {
             return new CommandResult.Failure(new AlreadyDisconnected());
         }

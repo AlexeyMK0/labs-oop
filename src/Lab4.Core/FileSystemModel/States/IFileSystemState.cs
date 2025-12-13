@@ -5,9 +5,9 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.States;
 
 public interface IFileSystemState
 {
-    FindFileManagerResult GetManager(FileSystemCore core);
+    FindFileManagerResult GetManager(ApplicationContext core);
 
-    ConnectResult Connect(IFileSystemBuilder builder, FileSystemCore core);
+    ConnectResult Connect(IFileSystemBuilder builder, ApplicationContext core);
 
-    bool Disconnect(FileSystemCore core);
+    bool Disconnect(ApplicationContext core);
 }
