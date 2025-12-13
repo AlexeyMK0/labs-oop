@@ -17,7 +17,7 @@ public class ConnectParserNode : CommandParserNodeBase
 
     private readonly IFlagParserLink<ConnectCommandBuilder> _flagsChain;
 
-    private readonly IConnectCommandBuilderFactory _builderFactory;
+    private readonly ICommandBuilderFactory<ConnectCommandBuilder> _builderFactory;
 
     private readonly string _name;
 
@@ -25,7 +25,7 @@ public class ConnectParserNode : CommandParserNodeBase
         string name,
         IPositionalArgumentParserLink<ConnectCommandBuilder> positionalArgsChain,
         IFlagParserLink<ConnectCommandBuilder> flagsChain,
-        IConnectCommandBuilderFactory builderFactory)
+        ICommandBuilderFactory<ConnectCommandBuilder> builderFactory)
     {
         _name = name;
         _positionalArgsChain = positionalArgsChain;

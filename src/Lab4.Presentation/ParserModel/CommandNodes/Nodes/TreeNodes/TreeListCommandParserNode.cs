@@ -17,7 +17,7 @@ public class TreeListCommandParserNode : CommandParserNodeBase
 
     private readonly IFlagParserLink<TreeListCommandBuilder> _flagsChain;
 
-    private readonly ITreeListCommandBuilderFactory _builderFactory;
+    private readonly ICommandBuilderFactory<TreeListCommandBuilder> _builderFactory;
 
     private readonly string _name;
 
@@ -25,7 +25,7 @@ public class TreeListCommandParserNode : CommandParserNodeBase
         string name,
         IPositionalArgumentParserLink<TreeListCommandBuilder> positionalArgsChain,
         IFlagParserLink<TreeListCommandBuilder> flagsChain,
-        ITreeListCommandBuilderFactory builderFactory)
+        ICommandBuilderFactory<TreeListCommandBuilder> builderFactory)
     {
         _positionalArgsChain = positionalArgsChain;
         _flagsChain = flagsChain;

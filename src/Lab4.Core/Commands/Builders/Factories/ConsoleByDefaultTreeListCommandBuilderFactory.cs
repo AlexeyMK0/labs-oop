@@ -2,7 +2,7 @@ using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.Builders.Implementations
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.Builders.Factories;
 
-public class ConsoleByDefaultTreeListCommandBuilderFactory : ITreeListCommandBuilderFactory
+public class ConsoleByDefaultTreeListCommandBuilderFactory : ICommandBuilderFactory<TreeListCommandBuilder>
 {
     public TreeListCommandBuilder Create()
     {

@@ -3,7 +3,7 @@ using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.StateBuilders;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.Builders.Factories;
 
-public class LocalByDefaultConnectBuilderFactory : IConnectCommandBuilderFactory
+public class LocalByDefaultConnectBuilderFactory : ICommandBuilderFactory<ConnectCommandBuilder>
 {
     public ConnectCommandBuilder Create()
     {
