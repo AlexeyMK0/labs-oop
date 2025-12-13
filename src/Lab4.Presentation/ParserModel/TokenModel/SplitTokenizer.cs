@@ -12,6 +12,6 @@ public class SplitTokenizer : ITokenizer
 
     public IEnumerable<Token> Tokenize(string line)
     {
-        return line.Split(_delimiter, StringSplitOptions.RemoveEmptyEntries).Select(s => new Token(s));
+        return line.Split(_delimiter, StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries).Select(s => new Token(s));
     }
 }
