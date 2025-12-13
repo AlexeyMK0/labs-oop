@@ -1,19 +1,19 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.Builders.Interfaces;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.CommandImplementations;
-using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.StateBuilders;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.FileSystems;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.Builders.Implementations;
 
-public class ConnectCommandBuilder : ISourcePathRequiredCommandBuilder, IFileSystemBuilderRequiredBuilder
+public class ConnectCommandBuilder : ISourcePathRequiredCommandBuilder, IFileSystemRequiredBuilder
 {
     private string? _sourcePath;
 
-    private IFileSystemBuilder? _fileSystemBuilder;
+    private IFileSystem? _fileSystem;
 
     public BuildResult Build()
     {
         var missingArguments = new List<string>();
-        if (_fileSystemBuilder is null)
+        if (_fileSystem is null)
             missingArguments.Add("FileSystemBuilder");
         if (_sourcePath is null)
             missingArguments.Add("SourcePath");
@@ -23,7 +23,7 @@ public class ConnectCommandBuilder : ISourcePathRequiredCommandBuilder, IFileSys
 
         return new BuildResult.Success(new ConnectCommand(
             _sourcePath ?? throw new ArgumentNullException($"{nameof(_sourcePath)} must not be null"),
-            _fileSystemBuilder ?? throw new ArgumentNullException($"{nameof(_fileSystemBuilder)} must not be null")));
+            _fileSystem ?? throw new ArgumentNullException($"{nameof(_fileSystem)} must not be null")));
     }
 
     public ISourcePathRequiredCommandBuilder WithSource(string sourcePath)
@@ -32,9 +32,9 @@ public class ConnectCommandBuilder : ISourcePathRequiredCommandBuilder, IFileSys
         return this;
     }
 
-    public IFileSystemBuilderRequiredBuilder WithFileSystemBuilder(IFileSystemBuilder fileSystemBuilder)
+    public IFileSystemRequiredBuilder WithFileSystem(IFileSystem fileSystem)
     {
-        _fileSystemBuilder = fileSystemBuilder;
+        _fileSystem = fileSystem;
         return this;
     }
 }

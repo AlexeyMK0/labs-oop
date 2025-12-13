@@ -1,7 +1,6 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ResultTypes;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel;
-using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.States;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.CommandNodes;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.NodeFactories;
@@ -14,7 +13,7 @@ public class Program
 {
     public static void Main(string[] args)
     {
-        var core = new ApplicationContext(new FileSystemDisconnectedState());
+        var core = new ApplicationContext();
         ICommandParserNode availableCommands =
             new FileNodeFactory().Create()
                 .AddNext(new ConnectNodeFactory().Create())

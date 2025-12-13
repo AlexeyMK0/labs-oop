@@ -1,16 +1,16 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.Builders.Interfaces;
-using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.StateBuilders;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.FileSystems;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.Selectors;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.TokenModel;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.CommandLink.FlagLinks;
 
 public class ConnectModeFlagParserLink<T> : FlagParserLinkBase<T>
-    where T : IFileSystemBuilderRequiredBuilder
+    where T : IFileSystemRequiredBuilder
 {
-    private readonly ISelectorLink<IFileSystemBuilder> _selectorLink;
+    private readonly ISelectorLink<IFileSystem> _selectorLink;
 
-    public ConnectModeFlagParserLink(ISelectorLink<IFileSystemBuilder> selectorLink, string flagValue) : base(flagValue)
+    public ConnectModeFlagParserLink(ISelectorLink<IFileSystem> selectorLink, string flagValue) : base(flagValue)
     {
         _selectorLink = selectorLink;
     }
@@ -19,11 +19,11 @@ public class ConnectModeFlagParserLink<T> : FlagParserLinkBase<T>
     {
         Token token = tokenEnumerator.Current;
 
-        IFileSystemBuilder? builder = _selectorLink.TrySelect(token.Value);
+        IFileSystem? builder = _selectorLink.TrySelect(token.Value);
         if (builder is null)
             return new FlagProcessingResult.Failure($"Unknown connect mode {token.Value}");
 
-        commandBuilder.WithFileSystemBuilder(builder);
+        commandBuilder.WithFileSystem(builder);
         return new FlagProcessingResult.Success(tokenEnumerator.MoveNext());
     }
 }

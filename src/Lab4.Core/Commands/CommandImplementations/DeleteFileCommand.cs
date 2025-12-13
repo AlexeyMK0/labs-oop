@@ -1,9 +1,7 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ResultTypes;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ResultTypes.FailureReasons.CommonReasons;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel;
-using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Files;
-using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Managers;
-using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.States.ResultTypes;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.FileSystems;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.CommandImplementations;
 
@@ -18,16 +16,15 @@ public class DeleteFileCommand : ICommand
 
     public CommandResult Execute(ApplicationContext applicationContext)
     {
-        FindFileManagerResult findFileManagerResult = applicationContext.State.GetManager(applicationContext);
-        if (findFileManagerResult is not FindFileManagerResult.Success foundManager)
+        IFileSystem? fileSystem = applicationContext.FileSystem;
+        if (fileSystem is null)
             return new CommandResult.Failure(new FileSystemDisconnectedFailure());
-        IFileSystemManager manager = foundManager.FileSystemManager;
 
-        IFile? foundFile = manager.FindFile(_fileToDelete);
-        if (foundFile is null)
-            return new CommandResult.Failure(new FileNotFoundFailure(_fileToDelete));
+        string fullPathToFile = fileSystem.AssurePathIsFull(_fileToDelete, applicationContext.WorkingDirectory);
+        if (!fileSystem.FileExists(fullPathToFile))
+            return new CommandResult.Failure(new FileNotFoundFailure(fullPathToFile));
 
-        manager.DeleteFile(foundFile);
+        fileSystem.DeleteFile(fullPathToFile);
         return new CommandResult.Success();
     }
 }

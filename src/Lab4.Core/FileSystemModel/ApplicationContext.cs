@@ -1,39 +1,49 @@
-using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Directories;
-using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Managers;
-using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.States;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.FileSystems;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel;
 
 public class ApplicationContext
 {
-    public ApplicationContext(IFileSystemState state)
+    public IFileSystem? FileSystem { get; private set; }
+
+    public string WorkingDirectory { get; private set; } = string.Empty;
+
+    public string ConnectionDirectory { get; private set; } = string.Empty;
+
+    public bool Connect(IFileSystem fileSystem, string absolutePathToWorkingDirectory)
     {
-        State = state;
+        if (FileSystem is not null || !fileSystem.DirectoryExists(absolutePathToWorkingDirectory))
+        {
+            return false;
+        }
+
+        FileSystem = fileSystem;
+        WorkingDirectory = absolutePathToWorkingDirectory;
+        ConnectionDirectory = absolutePathToWorkingDirectory;
+        return true;
     }
 
-    public IFileSystemState State { get; private set; }
-
-    public IDirectory? WorkingDirectory => FileSystemManager?.WorkingDirectory;
-
-    public IFileSystemManager? FileSystemManager { get; private set; }
-
-    public void UpdateState(IFileSystemState state)
+    public bool Disconnect()
     {
-        State = state;
+        if (FileSystem is null)
+        {
+            return false;
+        }
+
+        WorkingDirectory = string.Empty;
+        ConnectionDirectory = string.Empty;
+        FileSystem = null;
+        return true;
     }
 
-    public void UpdateManager(IFileSystemManager manager)
+    public bool ChangeDirectory(string fullPathToDirectory)
     {
-        FileSystemManager = manager;
-    }
+        if (FileSystem is null)
+        {
+            return false;
+        }
 
-    public void Disconnect()
-    {
-        FileSystemManager = null;
-    }
-
-    public IDirectory GetDirectory()
-    {
-        return WorkingDirectory ?? throw new InvalidOperationException("Directory is null");
+        WorkingDirectory = fullPathToDirectory;
+        return true;
     }
 }

@@ -8,10 +8,8 @@ public class DisconnectCommand : ICommand
 {
     public CommandResult Execute(ApplicationContext applicationContext)
     {
-        if (!applicationContext.State.Disconnect(applicationContext))
-        {
+        if (!applicationContext.Disconnect())
             return new CommandResult.Failure(new AlreadyDisconnected());
-        }
 
         return new CommandResult.Success();
     }

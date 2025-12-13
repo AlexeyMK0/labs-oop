@@ -1,10 +1,7 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ResultTypes;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ResultTypes.FailureReasons.CommonReasons;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel;
-using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Directories;
-using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Files;
-using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Managers;
-using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.States.ResultTypes;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.FileSystems;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.CommandImplementations;
 
@@ -22,24 +19,23 @@ public class MoveFileCommand : ICommand
 
     public CommandResult Execute(ApplicationContext applicationContext)
     {
-        FindFileManagerResult findFileManagerResult = applicationContext.State.GetManager(applicationContext);
-        if (findFileManagerResult is not FindFileManagerResult.Success foundManager)
+        IFileSystem? fileSystem = applicationContext.FileSystem;
+        if (fileSystem is null)
             return new CommandResult.Failure(new FileSystemDisconnectedFailure());
 
-        IFileSystemManager manager = foundManager.FileSystemManager;
+        string fullPathToFile = fileSystem.AssurePathIsFull(_fileToMove, applicationContext.WorkingDirectory);
+        if (!fileSystem.FileExists(fullPathToFile))
+            return new CommandResult.Failure(new FileNotFoundFailure(fullPathToFile));
 
-        IFile? foundFile = manager.FindFile(_fileToMove);
-        if (foundFile is null)
-            return new CommandResult.Failure(new FileNotFoundFailure(_fileToMove));
+        string fullPathToDirectory = fileSystem.AssurePathIsFull(_whereToPut, applicationContext.WorkingDirectory);
+        if (!fileSystem.DirectoryExists(fullPathToDirectory))
+            return new CommandResult.Failure(new DirectoryNotFoundFailure(fullPathToDirectory));
 
-        IDirectory? foundDirectory = manager.FindDirectory(_whereToPut);
-        if (foundDirectory is null)
-            return new CommandResult.Failure(new DirectoryNotFoundFailure(_whereToPut));
+        string newFileName = fileSystem.AssurePathIsFull(fileSystem.GetFileName(fullPathToFile), fullPathToDirectory);
+        if (fileSystem.FileExists(newFileName))
+            return new CommandResult.Failure(new FileAlreadyExistsFailure(newFileName));
 
-        if (manager.ContainsEntity(foundDirectory, foundFile.Name))
-            return new CommandResult.Failure(new FileAlreadyExistsFailure(foundDirectory, foundFile.Name));
-
-        manager.MoveFile(foundFile, foundDirectory);
+        fileSystem.MoveFile(fullPathToFile, newFileName);
         return new CommandResult.Success();
     }
 }

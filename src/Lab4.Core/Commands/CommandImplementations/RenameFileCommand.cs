@@ -1,11 +1,7 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ResultTypes;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ResultTypes.FailureReasons.CommonReasons;
-using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ResultTypes.FailureReasons.Rename;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel;
-using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Directories;
-using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Files;
-using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Managers;
-using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.States.ResultTypes;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.FileSystems;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.CommandImplementations;
 
@@ -23,27 +19,21 @@ public class RenameFileCommand : ICommand
 
     public CommandResult Execute(ApplicationContext applicationContext)
     {
-        FindFileManagerResult findFileManagerResult = applicationContext.State.GetManager(applicationContext);
-        if (findFileManagerResult is not FindFileManagerResult.Success foundManager)
+        IFileSystem? fileSystem = applicationContext.FileSystem;
+        if (fileSystem is null)
             return new CommandResult.Failure(new FileSystemDisconnectedFailure());
 
-        IFileSystemManager manager = foundManager.FileSystemManager;
+        string fullPathToFile = fileSystem.AssurePathIsFull(_fileToRename, applicationContext.WorkingDirectory);
+        if (!fileSystem.FileExists(fullPathToFile))
+            return new CommandResult.Failure(new FileNotFoundFailure(fullPathToFile));
 
-        IFile? foundFile = manager.FindFile(_fileToRename);
-        if (foundFile is null)
-            return new CommandResult.Failure(new FileNotFoundFailure(_fileToRename));
+        string parentDirectoryName = fileSystem.GetParentName(fullPathToFile) ??
+                                     throw new InvalidOperationException("Parent name of full path is null");
+        string newFileName = fileSystem.AssurePathIsFull(_newName, parentDirectoryName);
+        if (fileSystem.FileExists(newFileName))
+            return new CommandResult.Failure(new FileAlreadyExistsFailure(newFileName));
 
-        // TODO: Maybe add validation chain
-        if (!manager.IsPureFileName(_newName))
-            return new CommandResult.Failure(new NameIsNotPureFailure(_newName));
-
-        IDirectory parentDirectory = manager.FindParent(foundFile) ??
-            throw new InvalidOperationException($"Couldn't find parent of {foundFile.AbsolutePath}");
-
-        if (manager.ContainsEntity(parentDirectory, _newName))
-            return new CommandResult.Failure(new FileAlreadyExistsFailure(parentDirectory, _newName));
-
-        manager.RenameFile(foundFile, _newName);
+        fileSystem.RenameFile(fullPathToFile, newFileName);
         return new CommandResult.Success();
     }
 }

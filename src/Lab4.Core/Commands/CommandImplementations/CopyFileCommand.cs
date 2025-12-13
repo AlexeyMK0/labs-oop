@@ -1,10 +1,7 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ResultTypes;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ResultTypes.FailureReasons.CommonReasons;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel;
-using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Directories;
-using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Files;
-using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Managers;
-using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.States.ResultTypes;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.FileSystems;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.CommandImplementations;
 
@@ -22,24 +19,22 @@ public class CopyFileCommand : ICommand
 
     public CommandResult Execute(ApplicationContext applicationContext)
     {
-        FindFileManagerResult findFileManagerResult = applicationContext.State.GetManager(applicationContext);
-        if (findFileManagerResult is not FindFileManagerResult.Success foundManager)
+        IFileSystem? fileSystem = applicationContext.FileSystem;
+        if (fileSystem is null)
             return new CommandResult.Failure(new FileSystemDisconnectedFailure());
+        string fullPathToFile = fileSystem.AssurePathIsFull(_fileToCopy, applicationContext.WorkingDirectory);
+        if (!fileSystem.FileExists(fullPathToFile))
+            return new CommandResult.Failure(new FileNotFoundFailure(fullPathToFile));
 
-        IFileSystemManager manager = foundManager.FileSystemManager;
+        string fullPathToDirectory = fileSystem.AssurePathIsFull(_whereToPut, applicationContext.WorkingDirectory);
+        if (!fileSystem.DirectoryExists(fullPathToDirectory))
+            return new CommandResult.Failure(new DirectoryNotFoundFailure(fullPathToDirectory));
 
-        IFile? foundFile = manager.FindFile(_fileToCopy);
-        if (foundFile is null)
-            return new CommandResult.Failure(new FileNotFoundFailure(_fileToCopy));
+        string newPath = fileSystem.AssurePathIsFull(fileSystem.GetFileName(fullPathToFile), fullPathToDirectory);
+        if (fileSystem.FileExists(newPath))
+            return new CommandResult.Failure(new FileAlreadyExistsFailure(newPath));
 
-        IDirectory? foundDirectory = manager.FindDirectory(_whereToPut);
-        if (foundDirectory is null)
-            return new CommandResult.Failure(new DirectoryNotFoundFailure(_whereToPut));
-
-        if (manager.ContainsEntity(foundDirectory, foundFile.Name))
-            return new CommandResult.Failure(new FileAlreadyExistsFailure(foundDirectory, foundFile.Name));
-
-        manager.CopyFile(foundFile, foundDirectory);
+        fileSystem.CopyFile(fullPathToFile, newPath);
         return new CommandResult.Success();
     }
 }

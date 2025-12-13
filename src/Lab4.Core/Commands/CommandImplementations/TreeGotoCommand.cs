@@ -1,9 +1,7 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ResultTypes;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ResultTypes.FailureReasons.CommonReasons;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel;
-using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Directories;
-using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Managers;
-using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.States.ResultTypes;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.FileSystems;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.CommandImplementations;
 
@@ -18,17 +16,18 @@ public class TreeGotoCommand : ICommand
 
     public CommandResult Execute(ApplicationContext applicationContext)
     {
-        FindFileManagerResult findFileManagerResult = applicationContext.State.GetManager(applicationContext);
-        if (findFileManagerResult is not FindFileManagerResult.Success foundManager)
+        IFileSystem? fileSystem = applicationContext.FileSystem;
+        if (fileSystem is null)
             return new CommandResult.Failure(new FileSystemDisconnectedFailure());
-        IFileSystemManager manager = foundManager.FileSystemManager;
 
-        IDirectory? foundDirectory = manager.FindDirectory(_whereToGo);
-        if (foundDirectory is null)
-            return new CommandResult.Failure(new DirectoryNotFoundFailure(_whereToGo));
+        string fullPathToDirectory = fileSystem.AssurePathIsFull(_whereToGo, applicationContext.WorkingDirectory);
+        if (!fileSystem.EntityExistsInDirectory(fullPathToDirectory, applicationContext.ConnectionDirectory)
+            || !fileSystem.DirectoryExists(fullPathToDirectory))
+        {
+            return new CommandResult.Failure(new DirectoryNotFoundFailure(fullPathToDirectory));
+        }
 
-        manager.ChangeDirectory(foundDirectory);
-
+        applicationContext.ChangeDirectory(fullPathToDirectory);
         return new CommandResult.Success();
     }
 }

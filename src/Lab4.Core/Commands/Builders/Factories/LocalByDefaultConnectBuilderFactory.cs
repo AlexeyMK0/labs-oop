@@ -1,5 +1,5 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.Builders.Implementations;
-using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.StateBuilders;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.FileSystems;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.Builders.Factories;
 
@@ -8,7 +8,7 @@ public class LocalByDefaultConnectBuilderFactory : ICommandBuilderFactory<Connec
     public ConnectCommandBuilder Create()
     {
         var builder = new ConnectCommandBuilder();
-        builder.WithFileSystemBuilder(new LocalFileSystemBuilder());
+        builder.WithFileSystem(new LocalFileSystem());
         return builder;
     }
 }

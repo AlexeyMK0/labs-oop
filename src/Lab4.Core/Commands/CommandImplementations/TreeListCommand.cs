@@ -1,8 +1,9 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ResultTypes;
-using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ResultTypes.FailureReasons.TreeList;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.ResultTypes.FailureReasons.CommonReasons;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemEntryFormatters;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Directories;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.FileSystems;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.CommandImplementations;
 
@@ -26,12 +27,12 @@ public class TreeListCommand : ICommand
 
     public CommandResult Execute(ApplicationContext applicationContext)
     {
-        if (applicationContext.WorkingDirectory is null)
-        {
-            return new CommandResult.Failure(new WorkingDirectoryNotFoundFailure());
-        }
+        IFileSystem? fileSystem = applicationContext.FileSystem;
+        if (fileSystem is null)
+            return new CommandResult.Failure(new FileSystemDisconnectedFailure());
 
-        IDirectory directory = applicationContext.WorkingDirectory;
+        IDirectory directory = fileSystem.FindDirectory(applicationContext.WorkingDirectory)
+            ?? throw new InvalidOperationException("working directory not found");
         var visitor = new FormatFileSystemVisitor(_icons, _maxDepth);
 
         directory.Accept(visitor);
