@@ -1,10 +1,10 @@
 namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.FileWriters;
 
-public class SimpleAllTextToTextWriterWriter : IFromStreamWriter
+public class TextWriterStreamAdapter : IFromStreamWriter
 {
     private readonly TextWriter _textWriter;
 
-    public SimpleAllTextToTextWriterWriter(TextWriter textWriter)
+    public TextWriterStreamAdapter(TextWriter textWriter)
     {
         _textWriter = textWriter;
     }

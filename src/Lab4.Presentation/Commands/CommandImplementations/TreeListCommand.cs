@@ -8,9 +8,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.CommandImple
 
 public class TreeListCommand : ICommand
 {
-    private readonly char _tabIcon;
-
-    private readonly IFileSystemEntryFormatter _formatter;
+    private readonly FormatFileSystemIcons _icons;
 
     private readonly TextWriter _textWriter;
 
@@ -18,14 +16,12 @@ public class TreeListCommand : ICommand
 
     public TreeListCommand(
         int maxDepth,
-        char tabIcon,
-        IFileSystemEntryFormatter formatter,
+        FormatFileSystemIcons formatFileSystemIcons,
         TextWriter textWriter)
     {
-        _tabIcon = tabIcon;
-        _formatter = formatter;
         _textWriter = textWriter;
         _maxDepth = maxDepth;
+        _icons = formatFileSystemIcons;
     }
 
     public CommandResult Execute(FileSystemCore fileSystemCore)
@@ -36,7 +32,7 @@ public class TreeListCommand : ICommand
         }
 
         IDirectory directory = fileSystemCore.WorkingDirectory;
-        var visitor = new HierarchyPrintingFileSystemVisitor(_tabIcon, _formatter, _maxDepth);
+        var visitor = new FormatFileSystemVisitor(_icons, _maxDepth);
 
         directory.Accept(visitor);
         _textWriter.WriteLine(visitor.Value);

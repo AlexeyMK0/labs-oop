@@ -10,7 +10,7 @@ public class OnlyConsoleFileWriterSelectorLink : SelectorLinkBase<IFromStreamWri
     {
         if (mode == ConsoleMode)
         {
-            return new SimpleAllTextToTextWriterWriter(Console.Out);
+            return new TextWriterStreamAdapter(Console.Out);
         }
 
         return CallNext(mode);

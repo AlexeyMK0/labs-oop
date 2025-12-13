@@ -1,44 +1,39 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Directories;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.Files;
-using Itmo.ObjectOrientedProgramming.Lab4.Presentation.FileSystemEntryFormatters;
 using System.Text;
 
-namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation;
+namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.FileSystemEntryFormatters;
 
-public class HierarchyPrintingFileSystemVisitor : IFileSystemEntryVisitor, IFileSystemEntryFormatter
+public class FormatFileSystemVisitor : IFileSystemEntryVisitor, IFileSystemEntryFormatter
 {
     private readonly StringBuilder _builder = new();
 
-    private readonly IFileSystemEntryFormatter _formatter;
+    private readonly FormatFileSystemIcons _icons;
 
     private readonly int _maxDepth;
 
-    private readonly char _tabIcon;
-
     private int _currentDepth = 0;
 
-    public HierarchyPrintingFileSystemVisitor(char tabIcon, IFileSystemEntryFormatter formatter, int maxDepth = int.MaxValue)
+    public FormatFileSystemVisitor(FormatFileSystemIcons icons, int maxDepth = int.MaxValue)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(maxDepth, nameof(maxDepth));
-
-        _formatter = formatter;
+        _icons = icons;
         _maxDepth = maxDepth;
-        _tabIcon = tabIcon;
     }
 
     public string Value => _builder.ToString();
 
     public void Accept(IFile file)
     {
-        _builder.Append(_tabIcon, _currentDepth);
-        _builder.AppendLine(_formatter.Format(file));
+        AppendNTimes(_icons.TabIcon, _currentDepth);
+        _builder.AppendLine($"{_icons.FileIcon} {file.Name}");
     }
 
     public void Accept(IDirectory directory)
     {
-        _builder.Append(_tabIcon, _currentDepth);
-        _builder.AppendLine(_formatter.Format(directory));
+        AppendNTimes(_icons.TabIcon, _currentDepth);
+        _builder.AppendLine($"{_icons.DirectoryIcon} {directory.Name}");
         if (_currentDepth >= _maxDepth)
             return;
 
@@ -62,5 +57,13 @@ public class HierarchyPrintingFileSystemVisitor : IFileSystemEntryVisitor, IFile
     {
         _builder.Clear();
         _currentDepth = 0;
+    }
+
+    private void AppendNTimes(string value, int n)
+    {
+        for (int i = 0; i < n; i++)
+        {
+            _builder.Append(value);
+        }
     }
 }

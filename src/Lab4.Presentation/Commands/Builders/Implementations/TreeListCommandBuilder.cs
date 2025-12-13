@@ -23,8 +23,7 @@ public class TreeListCommandBuilder : IDepthRequiredCommandBuilder, ITextWriterR
 
         return new BuildResult.Success(new TreeListCommand(
             _depth ?? throw new NullReferenceException($"{nameof(_depth)} is required)."),
-            ' ',
-            new IconFileSystemEntryFormatter("f", "d"),
+            new FormatFileSystemIcons("f", "d", " "),
             _textWriter ?? throw new NullReferenceException($"{nameof(_textWriter)} is required.")));
     }
 

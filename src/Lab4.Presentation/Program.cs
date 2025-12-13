@@ -3,7 +3,7 @@ using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.States;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Commands.ResultTypes;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel;
-using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.CommandLink.CommandNodeLinks;
+using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.CommandNodes;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.NodeFactories;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.ParseCommandResultEntities;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.TokenModel;
@@ -15,11 +15,11 @@ public class Program
     public static void Main(string[] args)
     {
         var core = new FileSystemCore(new FileSystemDisconnectedState());
-        INextCommandParserLink availableCommands =
-            new ParseNodeIfCanEatLink(new FileNodeFactory().Create())
-                .AddNext(new ParseNodeIfCanEatLink(new ConnectNodeFactory().Create()))
-                .AddNext(new ParseNodeIfCanEatLink(new DisconnectNodeFactory().Create()))
-                .AddNext(new ParseNodeIfCanEatLink(new TreeParserNodeFactory().Create()));
+        ICommandParserNode availableCommands =
+            new FileNodeFactory().Create()
+                .AddNext(new ConnectNodeFactory().Create())
+                .AddNext(new DisconnectNodeFactory().Create())
+                .AddNext(new TreeParserNodeFactory().Create());
 
         Parser parser = new(new SplitTokenizer(), availableCommands);
         while (true)
