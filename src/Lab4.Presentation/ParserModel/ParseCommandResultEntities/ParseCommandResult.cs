@@ -7,4 +7,6 @@ public abstract record ParseCommandResult
     public sealed record Success(ICommand Command) : ParseCommandResult;
 
     public sealed record Failure(IParseCommandResultFailureReason Reason) : ParseCommandResult;
+
+    public sealed record CommandNotFound() : ParseCommandResult;
 }

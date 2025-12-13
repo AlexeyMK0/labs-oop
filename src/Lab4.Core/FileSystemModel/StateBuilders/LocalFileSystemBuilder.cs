@@ -9,7 +9,7 @@ public class LocalFileSystemBuilder : IFileSystemBuilder
 
     public StateBuildResult Build(FileSystemCore core)
     {
-        string path = _path ?? throw new NullReferenceException($"{nameof(_path)} is null");
+        string path = _path ?? throw new ArgumentException($"{nameof(_path)} is null");
         var fileSystemManager = new LocalFileSystemManager();
         if (!fileSystemManager.TryConnectTo(path))
         {

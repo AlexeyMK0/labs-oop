@@ -19,13 +19,15 @@ public class ConnectParserNode : CommandParserNodeBase
 
     private readonly IConnectCommandBuilderFactory _builderFactory;
 
+    private readonly string _name;
+
     public ConnectParserNode(
         string name,
         IPositionalArgumentParserLink<ConnectCommandBuilder> positionalArgsChain,
         IFlagParserLink<ConnectCommandBuilder> flagsChain,
         IConnectCommandBuilderFactory builderFactory)
-        : base(name)
     {
+        _name = name;
         _positionalArgsChain = positionalArgsChain;
         _flagsChain = flagsChain;
         _builderFactory = builderFactory;
@@ -33,6 +35,11 @@ public class ConnectParserNode : CommandParserNodeBase
 
     public override ParseCommandResult Eat(IEnumerator<Token> tokens)
     {
+        if (tokens.Current.Value != _name)
+        {
+            return CallNext(tokens);
+        }
+
         ConnectCommandBuilder commandBuilder = _builderFactory.Create();
 
         if (!tokens.MoveNext())

@@ -13,15 +13,23 @@ public class FileMoveCommandParserNode : CommandParserNodeBase
 
     private readonly IPositionalArgumentParserLink<FileMoveCommandBuilder> _positionalArgsChain;
 
+    private readonly string _name;
+
     public FileMoveCommandParserNode(
         string name,
-        IPositionalArgumentParserLink<FileMoveCommandBuilder> positionalArgsChain) : base(name)
+        IPositionalArgumentParserLink<FileMoveCommandBuilder> positionalArgsChain)
     {
         _positionalArgsChain = positionalArgsChain;
+        _name = name;
     }
 
     public override ParseCommandResult Eat(IEnumerator<Token> tokens)
     {
+        if (tokens.Current.Value != _name)
+        {
+            return CallNext(tokens);
+        }
+
         var commandBuilder = new FileMoveCommandBuilder();
 
         if (!tokens.MoveNext())

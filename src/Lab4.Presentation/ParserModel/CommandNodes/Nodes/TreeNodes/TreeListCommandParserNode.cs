@@ -19,19 +19,27 @@ public class TreeListCommandParserNode : CommandParserNodeBase
 
     private readonly ITreeListCommandBuilderFactory _builderFactory;
 
+    private readonly string _name;
+
     public TreeListCommandParserNode(
         string name,
         IPositionalArgumentParserLink<TreeListCommandBuilder> positionalArgsChain,
         IFlagParserLink<TreeListCommandBuilder> flagsChain,
-        ITreeListCommandBuilderFactory builderFactory) : base(name)
+        ITreeListCommandBuilderFactory builderFactory)
     {
         _positionalArgsChain = positionalArgsChain;
         _flagsChain = flagsChain;
         _builderFactory = builderFactory;
+        _name = name;
     }
 
     public override ParseCommandResult Eat(IEnumerator<Token> tokens)
     {
+        if (tokens.Current.Value != _name)
+        {
+            return CallNext(tokens);
+        }
+
         TreeListCommandBuilder commandBuilder = _builderFactory.Create();
 
         if (!tokens.MoveNext())

@@ -13,15 +13,23 @@ public class FileRenameCommandParserNode : CommandParserNodeBase
 
     private readonly IPositionalArgumentParserLink<FileRenameCommandBuilder> _positionalArgsChain;
 
+    private readonly string _name;
+
     public FileRenameCommandParserNode(
         string name,
-        IPositionalArgumentParserLink<FileRenameCommandBuilder> positionalArgsChain) : base(name)
+        IPositionalArgumentParserLink<FileRenameCommandBuilder> positionalArgsChain)
     {
         _positionalArgsChain = positionalArgsChain;
+        _name = name;
     }
 
     public override ParseCommandResult Eat(IEnumerator<Token> tokens)
     {
+        if (tokens.Current.Value != _name)
+        {
+            return CallNext(tokens);
+        }
+
         var commandBuilder = new FileRenameCommandBuilder();
 
         if (!tokens.MoveNext())

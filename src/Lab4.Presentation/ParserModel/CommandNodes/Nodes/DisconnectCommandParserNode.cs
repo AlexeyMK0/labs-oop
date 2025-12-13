@@ -4,7 +4,7 @@ using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.TokenModel;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.CommandNodes.Nodes;
 
-public class DisconnectCommandParserNode : ICommandParserNode
+public class DisconnectCommandParserNode : CommandParserNodeBase
 {
     private readonly string _name;
 
@@ -13,13 +13,13 @@ public class DisconnectCommandParserNode : ICommandParserNode
         _name = name;
     }
 
-    public bool CanEat(Token token)
+    public override ParseCommandResult Eat(IEnumerator<Token> tokens)
     {
-        return token.Value == _name;
-    }
+        if (tokens.Current.Value != _name)
+        {
+            return CallNext(tokens);
+        }
 
-    public ParseCommandResult Eat(IEnumerator<Token> tokens)
-    {
         tokens.MoveNext();
         return new ParseCommandResult.Success(new DisconnectCommand());
     }

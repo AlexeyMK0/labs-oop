@@ -1,4 +1,4 @@
-using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.CommandLink.CommandNodeLinks;
+using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.CommandNodes;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.ParseCommandResultEntities;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.ParseCommandResultEntities.FailureReasons;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.TokenModel;
@@ -9,9 +9,9 @@ public class Parser
 {
     private readonly ITokenizer _tokenizer;
 
-    private readonly INextCommandParserLink _availableCommands;
+    private readonly ICommandParserNode _availableCommands;
 
-    public Parser(ITokenizer tokenizer, INextCommandParserLink availableCommands)
+    public Parser(ITokenizer tokenizer, ICommandParserNode availableCommands)
     {
         _tokenizer = tokenizer;
         _availableCommands = availableCommands;
@@ -26,12 +26,10 @@ public class Parser
             return new ParseCommandResult.Failure(new UnexpectedCommandEnd());
         }
 
-        ParseCommandResult commandResult = new ParseCommandResult.Failure(new InvalidCommand(tokens.Current));
+        ParseCommandResult result = _availableCommands.Eat(tokens);
+        if (result is ParseCommandResult.CommandNotFound)
+            return new ParseCommandResult.Failure(new InvalidCommand(tokens.Current));
 
-        NextCommandParseResult result = _availableCommands.Execute(tokens);
-        if (result is NextCommandParseResult.NodeFound nodeFound)
-            return nodeFound.ParseCommandResult;
-
-        return commandResult;
+        return result;
     }
 }

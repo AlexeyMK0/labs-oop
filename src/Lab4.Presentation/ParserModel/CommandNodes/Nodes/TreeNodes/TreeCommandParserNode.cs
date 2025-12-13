@@ -1,17 +1,16 @@
-using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.CommandLink.CommandNodeLinks;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.ParseCommandResultEntities;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.ParseCommandResultEntities.FailureReasons;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.TokenModel;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.CommandNodes.Nodes.TreeNodes;
 
-public class TreeCommandParserNode : ICommandParserNode
+public class TreeCommandParserNode : CommandParserNodeBase
 {
-    private readonly INextCommandParserLink _children;
+    private readonly ICommandParserNode _children;
 
     private readonly string _name;
 
-    public TreeCommandParserNode(INextCommandParserLink children, string name)
+    public TreeCommandParserNode(ICommandParserNode children, string name)
     {
         _children = children;
         _name = name;
@@ -22,17 +21,16 @@ public class TreeCommandParserNode : ICommandParserNode
         return token.Value == _name;
     }
 
-    public ParseCommandResult Eat(IEnumerator<Token> tokens)
+    public override ParseCommandResult Eat(IEnumerator<Token> tokens)
     {
+        if (tokens.Current.Value != _name)
+        {
+            return CallNext(tokens);
+        }
+
         if (!tokens.MoveNext())
             return new ParseCommandResult.Failure(new UnexpectedCommandEnd());
 
-        NextCommandParseResult result = _children.Execute(tokens);
-        return result switch
-        {
-            NextCommandParseResult.NodeFound foundNode => foundNode.ParseCommandResult,
-            NextCommandParseResult.NothingFound => new ParseCommandResult.Failure(new InvalidCommand(tokens.Current)),
-            _ => throw new InvalidOperationException("unknown node type"),
-        };
+        return _children.Eat(tokens);
     }
 }

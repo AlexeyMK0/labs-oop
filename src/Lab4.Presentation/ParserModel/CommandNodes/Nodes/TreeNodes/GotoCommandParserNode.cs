@@ -13,15 +13,23 @@ public class GotoCommandParserNode : CommandParserNodeBase
 
     private readonly IPositionalArgumentParserLink<TreeGotoCommandBuilder> _positionalArgsChain;
 
+    private readonly string _name;
+
     public GotoCommandParserNode(
         string name,
-        IPositionalArgumentParserLink<TreeGotoCommandBuilder> positionalArgsChain) : base(name)
+        IPositionalArgumentParserLink<TreeGotoCommandBuilder> positionalArgsChain)
     {
         _positionalArgsChain = positionalArgsChain;
+        _name = name;
     }
 
     public override ParseCommandResult Eat(IEnumerator<Token> tokens)
     {
+        if (tokens.Current.Value != _name)
+        {
+            return CallNext(tokens);
+        }
+
         var commandBuilder = new TreeGotoCommandBuilder();
 
         if (!tokens.MoveNext())

@@ -15,7 +15,7 @@ public class ConnectNodeFactory : INodeFactory
         IPositionalArgumentParserLink<ConnectCommandBuilder> link
             = new SourceArgumentParseLink<ConnectCommandBuilder>();
         IFlagParserLink<ConnectCommandBuilder> flagLinks
-            = new ConnectModeFlagParserLink<ConnectCommandBuilder>(new OnlyLocalFileSystemBuilderSelector(), "-m");
+            = new ConnectModeFlagParserLink<ConnectCommandBuilder>(new OnlyLocalFileSystemBuilderSelectorLink(), "-m");
         return new ConnectParserNode("connect", link, flagLinks, new LocalByDefaultConnectBuilderFactory());
     }
 }

@@ -14,7 +14,7 @@ public class FileShowParserNodeFactory : INodeFactory
         IPositionalArgumentParserLink<FileShowCommandBuilder> posititonals =
             new SourceArgumentParseLink<FileShowCommandBuilder>();
         IFlagParserLink<FileShowCommandBuilder> flags
-            = new ShowModeFlagParserLink<FileShowCommandBuilder>("-m", new OnlyConsoleFileWriterSelector());
+            = new ShowModeFlagParserLink<FileShowCommandBuilder>("-m", new OnlyConsoleFileWriterSelectorLink());
 
         return new FileShowCommandParserNode("show", posititonals, flags);
     }

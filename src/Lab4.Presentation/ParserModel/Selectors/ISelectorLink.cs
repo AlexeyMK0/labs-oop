@@ -1,6 +1,8 @@
 namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.Selectors;
 
-public interface ISelector<out T>
+public interface ISelectorLink<T>
 {
+    ISelectorLink<T> AddNext(ISelectorLink<T> link);
+
     T? TrySelect(string mode);
 }

@@ -8,18 +8,18 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.CommandLi
 public class ShowModeFlagParserLink<T> : FlagParserLinkBase<T>
     where T : IFileWriterRequiredCommandBuilder
 {
-    private readonly ISelector<IFromStreamWriter> _selector;
+    private readonly ISelectorLink<IFromStreamWriter> _selectorLink;
 
-    public ShowModeFlagParserLink(string flagValue, ISelector<IFromStreamWriter> selector) : base(flagValue)
+    public ShowModeFlagParserLink(string flagValue, ISelectorLink<IFromStreamWriter> selectorLink) : base(flagValue)
     {
-        _selector = selector;
+        _selectorLink = selectorLink;
     }
 
     protected override FlagProcessingResult ParseValue(T commandBuilder, IEnumerator<Token> tokenEnumerator)
     {
         Token currentToken = tokenEnumerator.Current;
 
-        IFromStreamWriter? writer = _selector.TrySelect(currentToken.Value);
+        IFromStreamWriter? writer = _selectorLink.TrySelect(currentToken.Value);
         if (writer is null)
             return new FlagProcessingResult.Failure($"Unknown show mode: {currentToken.Value}");
 

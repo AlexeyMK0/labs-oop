@@ -8,18 +8,18 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.CommandLi
 public class ConnectModeFlagParserLink<T> : FlagParserLinkBase<T>
     where T : IFileSystemBuilderRequiredBuilder
 {
-    private readonly ISelector<IFileSystemBuilder> _selector;
+    private readonly ISelectorLink<IFileSystemBuilder> _selectorLink;
 
-    public ConnectModeFlagParserLink(ISelector<IFileSystemBuilder> selector, string flagValue) : base(flagValue)
+    public ConnectModeFlagParserLink(ISelectorLink<IFileSystemBuilder> selectorLink, string flagValue) : base(flagValue)
     {
-        _selector = selector;
+        _selectorLink = selectorLink;
     }
 
     protected override FlagProcessingResult ParseValue(T commandBuilder, IEnumerator<Token> tokenEnumerator)
     {
         Token token = tokenEnumerator.Current;
 
-        IFileSystemBuilder? builder = _selector.TrySelect(token.Value);
+        IFileSystemBuilder? builder = _selectorLink.TrySelect(token.Value);
         if (builder is null)
             return new FlagProcessingResult.Failure($"Unknown connect mode {token.Value}");
 

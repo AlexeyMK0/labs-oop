@@ -16,17 +16,25 @@ public class FileShowCommandParserNode : CommandParserNodeBase
 
     private readonly IFlagParserLink<FileShowCommandBuilder> _flagsChain;
 
+    private readonly string _name;
+
     public FileShowCommandParserNode(
         string name,
         IPositionalArgumentParserLink<FileShowCommandBuilder> positionalArgsChain,
-        IFlagParserLink<FileShowCommandBuilder> flagsChain) : base(name)
+        IFlagParserLink<FileShowCommandBuilder> flagsChain)
     {
         _positionalArgsChain = positionalArgsChain;
         _flagsChain = flagsChain;
+        _name = name;
     }
 
     public override ParseCommandResult Eat(IEnumerator<Token> tokens)
     {
+        if (tokens.Current.Value != _name)
+        {
+            return CallNext(tokens);
+        }
+
         var commandBuilder = new FileShowCommandBuilder();
 
         if (!tokens.MoveNext())

@@ -5,7 +5,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.ParserModel.CommandNo
 
 public interface ICommandParserNode
 {
-    bool CanEat(Token token);
-
     ParseCommandResult Eat(IEnumerator<Token> tokens);
+
+    ICommandParserNode AddNext(ICommandParserNode link);
 }

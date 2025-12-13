@@ -13,15 +13,23 @@ public class FileDeleteCommandParserNode : CommandParserNodeBase
 
     private readonly IPositionalArgumentParserLink<FileDeleteCommandBuilder> _positionalArgsChain;
 
+    private readonly string _name;
+
     public FileDeleteCommandParserNode(
         string name,
-        IPositionalArgumentParserLink<FileDeleteCommandBuilder> positionalArgsChain) : base(name)
+        IPositionalArgumentParserLink<FileDeleteCommandBuilder> positionalArgsChain)
     {
         _positionalArgsChain = positionalArgsChain;
+        _name = name;
     }
 
     public override ParseCommandResult Eat(IEnumerator<Token> tokens)
     {
+        if (tokens.Current.Value != _name)
+        {
+            return CallNext(tokens);
+        }
+
         var commandBuilder = new FileDeleteCommandBuilder();
 
         if (!tokens.MoveNext())
