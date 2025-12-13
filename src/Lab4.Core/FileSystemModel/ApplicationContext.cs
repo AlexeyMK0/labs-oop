@@ -1,4 +1,5 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.FileSystems;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel.FileSystems.ResultTypes;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystemModel;
 
@@ -10,17 +11,22 @@ public class ApplicationContext
 
     public string ConnectionDirectory { get; private set; } = string.Empty;
 
-    public bool Connect(IFileSystem fileSystem, string absolutePathToWorkingDirectory)
+    public ConnectResult Connect(IFileSystem fileSystem, string absolutePathToWorkingDirectory)
     {
-        if (FileSystem is not null || !fileSystem.DirectoryExists(absolutePathToWorkingDirectory))
+        if (FileSystem is not null)
         {
-            return false;
+            return new ConnectResult.NotSupportedOperation();
+        }
+
+        if (!fileSystem.DirectoryExists(absolutePathToWorkingDirectory))
+        {
+            return new ConnectResult.Failure($"Directory {absolutePathToWorkingDirectory} doesn't exist");
         }
 
         FileSystem = fileSystem;
         WorkingDirectory = absolutePathToWorkingDirectory;
         ConnectionDirectory = absolutePathToWorkingDirectory;
-        return true;
+        return new ConnectResult.Success();
     }
 
     public bool Disconnect()
